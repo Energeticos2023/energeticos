@@ -117,6 +117,20 @@ const cuenta=()=>{const s=Math.floor((new Date(2027,0,1)-Date.now())/1000),e=G('
 </script>
 
 <style>
+.siete{background:var(--hoja);color:#fff;padding-top:clamp(14px,2vw,26px);padding-bottom:clamp(20px,3vw,34px)}.siete .in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.siete figure{margin:0;background:#fff;padding:14px 14px 0;border-radius:6px;transform:rotate(-1.6deg);box-shadow:0 14px 0 rgb(0 0 0/.2);position:relative}.siete figure::before{content:"";position:absolute;left:50%;top:-14px;width:120px;height:30px;margin-left:-60px;background:#ffd35c;opacity:.9;transform:rotate(2deg)}
+.siete figure img{display:block;width:100%;aspect-ratio:1/.94;object-fit:cover;object-position:50% 40%;border-radius:3px;background:#0f3d2f}.siete figcaption{color:#14302a;font:400 clamp(19px,2.4vw,26px)/1.2 Caprasimo,Georgia,serif;text-align:center;padding:14px 8px 18px}
+.siete h2{color:#ffe9a6;font-size:clamp(32px,4.6vw,50px)}.siete p{margin-top:12px;font-size:18px}
+.lug{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 10px;margin-top:24px}.lug button{background:none;border:0;padding:0;color:#fff;display:grid;justify-items:center;gap:6px;font-size:15px;align-content:start;overflow-wrap:anywhere}.lug .av{width:clamp(58px,7vw,76px);height:clamp(58px,7vw,76px)}
+.lug .vac{border:3px dashed #7ccba2;background:none;color:#7ccba2;font-size:30px}
+@media(max-width:760px){.siete .in{grid-template-columns:1fr}}
+</style>
+<section class="band siete" id="siete"><div class="in">
+  <figure id="hfig"><img id="hnos" alt="Los siete hermanos Zeña Peche abrazados bajo los árboles"><figcaption>Los 7 hermanos Zeña Peche</figcaption></figure>
+  <div><h2>Siete hermanos, un solo árbol</h2><p id="sn"></p><div class="lug" id="lug"></div></div>
+</div></section>
+
+<style>
 .dese{background:var(--hoja);color:#fff;padding-top:clamp(18px,3vw,36px)}.dese h2{color:#ffe9a6}.dese .in>p{margin:8px 0 22px}
 .des{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}
 .des>*{border-radius:24px 24px 24px 4px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;border:0;text-align:left;min-height:170px;color:#14302a;background:#ffe08a}
@@ -302,6 +316,9 @@ function pintar(){
   const sueltos=todos.filter(p=>!v.has(p.id));if(sueltos.length)t+=`<article class="rama"><h3>Por ubicar en el árbol</h3>${sueltos.map(pers).join('')}</article>`;
   if(!puede&&!h.length)t=`<p>Todavía no hay hijos registrados.</p>`;
   $('ramas').innerHTML=t;
+  const h7=h.slice(0,7);$('sn').textContent=h.length>=7?'¡Ya estamos los siete! Ahora agreguen a sus parejas e hijos.':h.length?`${h.length===1?'Ya llenó su ficha 1':`Ya llenaron su ficha ${h.length}`} de 7. ${h.length===6?'Solo falta uno.':`Faltan ${7-h.length}.`} Toca un lugar vacío y completa la tuya.`:'Toca un lugar vacío y completa tu ficha.';
+  $('lug').innerHTML=h7.map(p=>`<button type="button" data-k="l${esc(p.id)}" data-ver="${esc(p.id)}">${av(p)}${esc(corto(p))}</button>`).join('')+Array.from({length:7-h7.length},(_,i)=>`<button type="button" data-k="v${i}" data-nuevo="hijo:troncos" aria-label="Agregar mi ficha de hermano o hermana"><span class="av vac">+</span>Tu lugar</button>`).join('');
+  if(!$('hnos').src)foto('familia').then(u=>$('hnos').src=u).catch(()=>$('hfig').hidden=true);
   $('des').innerHTML=todos.filter(p=>p.deseo).map(p=>`<div><q>${esc(p.deseo)}</q><span class="qn">${av(p)}${esc(corto(p))}</span></div>`).join('')+'<button class="tuyo" type="button" data-e data-k="des" data-nuevo="hijo:troncos">Agregar mi ficha y mi deseo</button>';
   cumple(todos);tabla();if(viendo){P.has(viendo)?ficha(viendo):$('ficha').close()}
   if(k)document.querySelector(`[data-k="${CSS.escape(k)}"]`)?.focus({preventScroll:true});
@@ -393,9 +410,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ver],[data
 
 /* ---- Word ---- */
 function traer(u){return new Promise((s,n)=>{if(window.docx)return s();const c=document.createElement('script');c.src=u;c.onload=s;c.onerror=()=>n(Error('red'));document.head.append(c)})}
-async function fotoW(id){try{const i=await cargar(await foto(id)),c=document.createElement('canvas');c.width=360;c.height=450;const k=Math.max(360/i.naturalWidth,450/i.naturalHeight),w=i.naturalWidth*k,h=i.naturalHeight*k;c.getContext('2d').drawImage(i,(360-w)/2,(450-h)*.25,w,h);return new Uint8Array(await(await aBlob(c,.9)).arrayBuffer())}catch{return null}}
+async function fotoW(id,W=360,H=450){try{const i=await cargar(await foto(id)),c=document.createElement('canvas');c.width=W;c.height=H;const k=Math.max(W/i.naturalWidth,H/i.naturalHeight),w=i.naturalWidth*k,h=i.naturalHeight*k;c.getContext('2d').drawImage(i,(W-w)/2,(H-h)*.25,w,h);return new Uint8Array(await(await aBlob(c,.9)).arrayBuffer())}catch{return null}}
 async function crearWord(){await traer('docx.js');const D=window.docx,T=(t,o={})=>new D.TextRun({text:t,...o}),nb={style:D.BorderStyle.NONE,size:0,color:'FFFFFF'},sin={top:nb,bottom:nb,left:nb,right:nb},hijo=[];
   hijo.push(new D.Paragraph({heading:D.HeadingLevel.TITLE,alignment:D.AlignmentType.CENTER,spacing:{after:80},children:[T('Familia Zeña Peche')]}),new D.Paragraph({alignment:D.AlignmentType.CENTER,spacing:{after:320},children:[T('Registro familiar al '+new Date().toLocaleDateString('es-PE',{day:'numeric',month:'long',year:'numeric'}),{color:'48625A'})]}));
+  const fam=await fotoW('familia',1100,1000);if(fam)hijo.push(new D.Paragraph({alignment:D.AlignmentType.CENTER,spacing:{after:80},children:[new D.ImageRun({type:'jpg',data:fam,transformation:{width:385,height:350}})]}),new D.Paragraph({alignment:D.AlignmentType.CENTER,spacing:{after:240},children:[T('Los 7 hermanos Zeña Peche',{italics:true})]}));
   for(const p of recorrido()){const f=p.foto?await fotoW(p.foto):null,b={style:D.BorderStyle.SINGLE,size:4,color:'BCD6C2'};
     const fil=datos(p).map(([a,v])=>new D.Paragraph({spacing:{after:40},tabStops:[{type:D.TabStopType.LEFT,position:2500}],indent:{left:2500,hanging:2500},children:[T(a,{color:'48625A'}),T('\t'),T(v||'',{bold:true})]}));if(p.deseo)fil.push(new D.Paragraph({spacing:{before:80},children:[T('Deseo para el 2027: ',{color:'B3154F',bold:true}),T(p.deseo,{italics:true})]}));if(p.nota)fil.push(new D.Paragraph({spacing:{before:80},children:[T(p.nota,{italics:true})]}));
     hijo.push(new D.Paragraph({heading:D.HeadingLevel.HEADING_1,keepNext:true,spacing:{before:260,after:100},children:[T(nombre(p))]}),new D.Table({width:{size:9400,type:D.WidthType.DXA},columnWidths:[2300,7100],borders:{...sin,insideHorizontal:nb,insideVertical:nb},rows:[new D.TableRow({cantSplit:true,children:[new D.TableCell({width:{size:2300,type:D.WidthType.DXA},borders:sin,children:[f?new D.Paragraph({children:[new D.ImageRun({type:'jpg',data:f,transformation:{width:136,height:170}})]}):new D.Paragraph({border:{top:b,bottom:b,left:b,right:b},alignment:D.AlignmentType.CENTER,spacing:{before:900,after:900},indent:{right:300},children:[T('Foto',{color:'48625A'})]})]}),new D.TableCell({width:{size:7100,type:D.WidthType.DXA},borders:sin,children:fil})]})]}))}

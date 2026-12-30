@@ -2,12 +2,12 @@
 <html lang="es"><head><meta charset="utf-8">
 <title>Familia Zeña Peche</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' 'unsafe-inline';style-src 'unsafe-inline' https://fonts.googleapis.com;font-src https://fonts.gstatic.com;img-src 'self' blob: data:;connect-src https://familia-api.familia-zena-peche.workers.dev;base-uri 'none';form-action 'none'">
-<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#17523f">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#080f19">
 <meta name="description" content="El árbol de nuestra familia, para llenarlo entre todos.">
 <meta property="og:title" content="Familia Zeña Peche"><meta property="og:description" content="El árbol de nuestra familia, para llenarlo entre todos."><meta property="og:type" content="website"><meta property="og:image" content="https://energeticos2023.github.io/energeticos/familia/portada.png">
 <link rel="icon" type="image/png" href="icono.png"><link rel="apple-touch-icon" href="icono.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0d1f1b);--ink:light-dark(#14302a,#eef5ee);--mut:light-dark(#48625a,#abc4ba);--soft:light-dark(#eaf5ea,#16322b);--line:light-dark(#bcd6c2,#335a4f);--cielo:light-dark(#fbc245,#1d3b57);--sol:light-dark(#fff0b8,#f3e3a6);--hoja:#17523f;--hoja2:#2a8560;--tronco:#6b4128;--tronco2:#8a5a38;--rosa:light-dark(#c4175c,#ff7fb0);--rosaf:#b3154f;--panel:light-dark(#fff,#122822)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -29,7 +29,7 @@ button,.bt{font:600 16px/1.2 Figtree,"Segoe UI",sans-serif;cursor:pointer}
 #puerta form{background:#fff;color:#14302a;border-radius:26px;padding:28px 24px;width:min(420px,100%);display:grid;gap:16px;text-align:center;color-scheme:light}
 #puerta h2{font-size:32px;color:#17523f}#puerta label{text-align:left}#puerta input{background:#fff;color:#14302a;border-color:#bcd6c2}#puerta .err{color:#b3154f;min-height:1.5em}
 </style>
-<div id="puerta" hidden><form id="pf"><h2>Familia Zeña Peche</h2><p>Abre el enlace que te enviaron por WhatsApp, o escribe la clave de la familia.</p><label for="p-clave">Clave familiar<input id="p-clave" autocapitalize="none" autocomplete="off" spellcheck="false"></label><button class="bt lleno" id="p-ok">Entrar</button><p class="err" id="p-err" role="alert"></p></form></div>
+<div id="puerta" hidden><form id="pf"><span class="gate-mark"><svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="50" cy="50" r="46" stroke="currentColor" stroke-width="1.1" opacity=".6"/><circle cx="50" cy="50" r="39" stroke="currentColor" stroke-width=".7" opacity=".5"/><path d="M50 78V35M50 54C50 37 31 35 26 20M50 50C51 34 68 32 74 20M50 62C38 59 25 54 21 42M50 62C62 59 75 54 79 42M50 35C50 25 50 17 50 13M50 78L38 84M50 78L62 84" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><g fill="currentColor"><circle cx="26" cy="20" r="3.2"/><circle cx="74" cy="20" r="3.2"/><circle cx="21" cy="42" r="3.2"/><circle cx="79" cy="42" r="3.2"/><circle cx="50" cy="13" r="3.2"/><circle cx="50" cy="50" r="3.2"/></g><path d="M25 71C43 88 57 88 75 71" stroke="currentColor" opacity=".5" stroke-width=".8"/></svg></span><span class="gate-kicker">Nuestro legado · 2027</span><h2>Familia Zeña Peche</h2><p>Abre el enlace que te enviaron por WhatsApp, o escribe la clave de la familia.</p><label for="p-clave">Clave familiar<input id="p-clave" autocapitalize="none" autocomplete="off" spellcheck="false"></label><button class="bt lleno" id="p-ok">Entrar</button><p class="err" id="p-err" role="alert"></p><p class="gate-footer">Espacio reservado para nuestra familia · Unidos por nuestras raíces</p></form></div>
 
 <style>
 .copa{background:var(--hoja);color:#fff;text-align:center;padding:clamp(24px,3.4vw,44px) max(5vw,16px) 6px;position:relative;z-index:3}
@@ -62,8 +62,8 @@ button,.bt{font:600 16px/1.2 Figtree,"Segoe UI",sans-serif;cursor:pointer}
 #aviso{background:#ffe9a6;color:#14302a;padding:14px max(5vw,16px);text-align:center;font-weight:500}#aviso p{margin:auto}
 @media(max-width:480px){#cuenta span{width:68px;font-size:13px}.colg b{padding:3px 6px 4px}}
 </style>
-<header>
-  <div class="copa"><h1>Familia Zeña Peche</h1><p>Juntos empezamos un 2027 lleno de vida, de amor, de unidad, de bendiciones y de trabajo.</p>
+<header><div class="legado-brand"><div class="brand-mark"><svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="50" cy="50" r="46" stroke="currentColor" stroke-width="1.1" opacity=".6"/><circle cx="50" cy="50" r="39" stroke="currentColor" stroke-width=".7" opacity=".5"/><path d="M50 78V35M50 54C50 37 31 35 26 20M50 50C51 34 68 32 74 20M50 62C38 59 25 54 21 42M50 62C62 59 75 54 79 42M50 35C50 25 50 17 50 13M50 78L38 84M50 78L62 84" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><g fill="currentColor"><circle cx="26" cy="20" r="3.2"/><circle cx="74" cy="20" r="3.2"/><circle cx="21" cy="42" r="3.2"/><circle cx="79" cy="42" r="3.2"/><circle cx="50" cy="13" r="3.2"/><circle cx="50" cy="50" r="3.2"/></g><path d="M25 71C43 88 57 88 75 71" stroke="currentColor" opacity=".5" stroke-width=".8"/></svg><span>Legado familiar</span></div><span class="brand-note">Espacio familiar privado</span></div>
+  <div class="copa"><p class="eyebrow">Nuestras raíces · Nuestro futuro</p><h1>Familia Zeña Peche</h1><p>Juntos empezamos un 2027 lleno de vida, de amor, de unidad, de bendiciones y de trabajo.</p>
     <div id="cuenta" role="timer" aria-label="Tiempo que falta para el 2027"></div><p id="falta">para recibir juntos el 2027</p>
     <button class="bt lleno" type="button" data-e data-nuevo="hijo:troncos" style="margin-top:14px;border-color:#ffe9a6;background:#ffe9a6;color:#14302a">Agregar mi ficha</button></div>
   <svg class="borde" aria-hidden="true"><defs><pattern id="hj" width="280" height="112" patternUnits="userSpaceOnUse">
@@ -85,12 +85,14 @@ button,.bt{font:600 16px/1.2 Figtree,"Segoe UI",sans-serif;cursor:pointer}
     </svg>
     <div class="esc">
       <svg class="arbol" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true">
-        <path fill="#4a2b1a" d="M800 0C790 200 640 330 560 470C520 540 520 620 620 700L390 700C440 620 420 540 460 450C540 300 700 200 716 0Z"/>
-        <path fill="#6b4128" d="M200 0C210 200 380 320 448 455C486 540 480 620 370 700L650 700C580 620 580 540 548 440C480 300 310 200 284 0Z"/>
-        <path fill="#8f5e3b" d="M200 0C210 200 380 320 448 455C486 540 480 620 370 700L412 700C508 620 512 540 474 448C404 308 236 200 226 0Z"/>
-        <g fill="none" stroke="#54321e" stroke-width="5" stroke-linecap="round"><path d="M530 470q26 90 10 170"/><path d="M430 330q46 50 68 104"/></g>
-      </svg>
-      <svg class="talla" viewBox="0 0 100 88" aria-hidden="true"><path d="M50 82C16 58 8 42 12 26C17 8 40 6 50 24C60 6 83 8 88 26C92 42 84 58 50 82Z" fill="#54321e" stroke="#c9925f" stroke-width="5" stroke-linejoin="round"/><text x="50" y="50" text-anchor="middle" font-family="Caprasimo,Georgia,serif" font-size="24" fill="#ffd9a0">2027</text></svg>
+ <defs><linearGradient id="legado-rama" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="#80dcb9"/><stop offset=".5" stop-color="#e8cb95"/><stop offset="1" stop-color="#4cb9ad"/></linearGradient><radialGradient id="legado-nodo"><stop stop-color="#fff7d1"/><stop offset="1" stop-color="#6ebba4"/></radialGradient></defs>
+ <g fill="none" stroke="url(#legado-rama)" stroke-linecap="round" opacity=".7">
+ <path d="M500 650C500 540 500 490 500 430C500 345 480 280 500 200L500 95" stroke-width="4"/>
+ <path d="M500 540Q430 478 300 440T100 330M500 540Q570 478 700 440T900 330M500 430Q385 346 310 230T160 95M500 430Q615 346 690 230T840 95M500 280Q402 228 355 114M500 280Q598 228 645 114" stroke-width="2.4"/>
+ <path d="M500 595Q440 650 350 660M500 595Q560 650 650 660M500 630Q490 670 462 688M500 630Q510 670 538 688M310 230Q220 245 170 190M690 230Q780 245 830 190M355 180Q280 174 240 125M645 180Q720 174 760 125" stroke-width="1.2"/>
+ <ellipse cx="500" cy="380" rx="415" ry="245" stroke-width=".55" stroke-dasharray="2 11" opacity=".65"/><ellipse cx="500" cy="380" rx="355" ry="204" stroke-width=".8" opacity=".25"/>
+ </g><g fill="url(#legado-nodo)" stroke="#e4eec3" stroke-width=".7"><circle cx="100" cy="330" r="4"/><circle cx="900" cy="330" r="4"/><circle cx="160" cy="95" r="4"/><circle cx="840" cy="95" r="4"/><circle cx="355" cy="114" r="4"/><circle cx="645" cy="114" r="4"/><circle cx="500" cy="95" r="4"/><circle cx="500" cy="430" r="6"/><circle cx="310" cy="230" r="3"/><circle cx="690" cy="230" r="3"/><circle cx="350" cy="660" r="3"/><circle cx="650" cy="660" r="3"/></g></svg>
+      <p class="legado-caption">Dos raíces · Siete ramas · Un solo legado</p><svg class="talla" viewBox="0 0 100 88" aria-hidden="true"><path d="M50 82C16 58 8 42 12 26C17 8 40 6 50 24C60 6 83 8 88 26C92 42 84 58 50 82Z" fill="#54321e" stroke="#c9925f" stroke-width="5" stroke-linejoin="round"/><text x="50" y="50" text-anchor="middle" font-family="Caprasimo,Georgia,serif" font-size="24" fill="#ffd9a0">2027</text></svg>
       <ul class="colg" id="colg"></ul>
       <div class="troncos" id="troncos">
         <div class="retrato"><span class="marco"></span><span class="placa"><b>Papá</b><span>Cargando…</span></span></div>
@@ -101,6 +103,7 @@ button,.bt{font:600 16px/1.2 Figtree,"Segoe UI",sans-serif;cursor:pointer}
   </div>
   <div id="aviso" role="status" hidden><p></p></div>
 </header>
+<nav class="legado-nav" aria-label="Navegación familiar"><a href="#siete">Nuestra historia</a><a href="#deseos-section">Deseos</a><a href="#ramas-section">Árbol familiar</a><a href="#cumples-section">Cumpleaños</a><a href="#datos-section">Directorio</a></nav>
 <script>
 {
 const G=i=>document.getElementById(i);
@@ -139,7 +142,7 @@ const cuenta=()=>{const s=Math.floor((new Date(2027,0,1)-Date.now())/1000),e=G('
 .des .qn{display:flex;gap:12px;align-items:center;font-weight:700;font-size:16px}.des .av{width:58px;height:58px;font-size:20px;border:3px solid #fff}
 .des .tuyo{background:none;border:3px dashed #7ccba2;color:#ffe9a6;justify-content:center;align-items:center;text-align:center;font-size:18px}
 </style>
-<section class="band dese"><div class="in"><h2>Nuestros deseos para el 2027</h2><p>Cada uno deja el suyo dentro de su ficha.</p><div class="des" id="des"></div></div></section>
+<section class="band dese" id="deseos-section"><div class="in"><h2>Nuestros deseos para el 2027</h2><p>Cada uno deja el suyo dentro de su ficha.</p><div class="des" id="des"></div></div></section>
 
 <style>
 h2+p{margin-top:8px}.cab{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:end;margin-bottom:24px}
@@ -157,7 +160,7 @@ h2+p{margin-top:8px}.cab{display:flex;flex-wrap:wrap;gap:16px;justify-content:sp
 .nietos>li:not(:last-child)::after{content:"";position:absolute;left:-20px;top:0;bottom:-6px;border-left:4px solid var(--hoja2)}
 .mas{display:flex;align-items:center;justify-content:center;min-height:120px;width:100%;border:3px dashed var(--line);border-radius:22px;background:none;color:var(--rosa);padding:20px;font-size:18px}
 </style>
-<section class="band"><div class="in">
+<section class="band" id="ramas-section"><div class="in">
   <div class="cab"><div><h2>Las ramas</h2><p id="resumen" style="font-weight:600;color:var(--rosa)"></p><p>¿Eres hermano o hermana? Agrega tu ficha con tu foto. Al guardarla podrás agregar a tu pareja y a cada uno de tus hijos.</p></div></div>
   <div class="ramas" id="ramas"></div>
 </div></section>
@@ -172,7 +175,7 @@ h2+p{margin-top:8px}.cab{display:flex;flex-wrap:wrap;gap:16px;justify-content:sp
 @media(max-width:1000px){.meses{grid-template-columns:repeat(4,1fr)}}@media(max-width:720px){.meses{grid-template-columns:repeat(3,1fr)}}@media(max-width:520px){.meses{grid-template-columns:repeat(2,1fr)}}
 </style>
 <svg style="display:block;width:100%;height:66px;background:var(--rosaf)" aria-hidden="true"><defs><pattern id="bn" width="240" height="66" patternUnits="userSpaceOnUse"><path d="M0 8Q120 34 240 8" fill="none" stroke="#fff" stroke-width="3"/><path d="M12 11 46 17 26 50Z" fill="#fbc245"/><path d="M58 18 92 21 73 56Z" fill="#7ccba2"/><path d="M104 21 138 21 121 58Z" fill="#fff"/><path d="M150 20 184 17 169 55Z" fill="#fbc245"/><path d="M196 16 230 10 216 49Z" fill="#ff8fb8"/></pattern></defs><rect width="100%" height="66" fill="url(#bn)"/></svg>
-<section class="band cumple" style="padding-top:20px"><div class="in">
+<section class="band cumple" id="cumples-section" style="padding-top:20px"><div class="in">
   <h2>Cumpleaños</h2><div id="prox"></div><div class="meses" id="meses"></div>
 </div></section>
 
@@ -184,7 +187,7 @@ td{padding:12px 10px 12px 0;border-bottom:1px solid var(--line);vertical-align:t
 @media(max-width:1100px){.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 8.5em}.stack td::before{content:attr(data-l);float:left;width:8em;margin-left:-8.5em;color:var(--mut)}.stack td:empty{display:none}.stack td:first-child{padding-left:0;font-size:17px}.stack td:first-child::before{display:none}}
 .pie{background:var(--hoja);color:#fff}.pie h2{color:#ffe9a6;font-size:28px;margin-bottom:10px}.pie p+p{margin-top:8px}
 </style>
-<section class="band"><div class="in">
+<section class="band" id="datos-section"><div class="in">
   <div class="cab"><h2>Todos los datos</h2><div class="fila"><button class="bt" id="verdni" type="button">Mostrar DNI</button><button class="bt lleno" id="word" type="button">Descargar en Word</button></div></div>
   <div class="fila" style="margin-bottom:14px"><input class="busca" id="busca" type="search" placeholder="Buscar por nombre, ciudad u ocupación" aria-label="Buscar en la familia"></div>
   <table class="stack"><thead><tr><th>Nombre</th><th>Parentesco</th><th>DNI</th><th>Nacimiento</th><th>Edad</th><th>Sexo</th><th>Grado de instrucción</th><th>Ocupación</th><th>Celular</th><th>Dirección</th></tr></thead><tbody id="filas"></tbody></table>
@@ -438,4 +441,154 @@ if(clave)entrar();else puerta('');
 const refresca=()=>{if(!document.hidden&&clave&&$('puerta').hidden)leerTodo().catch(e=>{if(e?.code!=='clave'&&!okP)aviso('No hay conexión con los datos. Se reintentará solo.')})};
 setInterval(refresca,30000);document.addEventListener('visibilitychange',refresca);addEventListener('online',refresca);
 }
-</script></body></html>
+</script><style id="legado-premium-2027">
+/* LEGADO 2027 — visual layer; data, authentication and existing actions unchanged. */
+:root {
+ color-scheme:dark;
+ --bg:#080f19;--ink:#f2f4f1;--mut:#b0c2ca;--soft:#112331;
+ --line:#334e5b;--panel:#12232f;--hoja:#0b1a24;--hoja2:#4ea89d;
+ --rosa:#f0cb8d;--rosaf:#bc9051;--cielo:#101e2e;--sol:#ecd39c;
+ --gold:#e4be7c;--teal:#79dac4;--shadow:0 24px 80px #0005;
+}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{background:radial-gradient(ellipse at 30% 5%,#1c3b42 0,transparent 28%),#080f19;font-family:Figtree,"Segoe UI",sans-serif;font-size:16px;line-height:1.65}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:500;letter-spacing:-.045em}
+h2{font-size:clamp(29px,4.2vw,53px)}
+.in{max-width:1180px}
+.band{padding:clamp(44px,7vw,92px) max(5vw,18px)}
+a{color:var(--gold)}
+button,.bt,input,select,textarea{font-family:Figtree,"Segoe UI",sans-serif}
+.bt{border:1px solid #f0cb8d80;border-radius:11px;min-height:46px;color:var(--gold);background:#13232e;transition:background .2s,transform .2s,box-shadow .2s}
+.bt.lleno{border-color:#f3d4a0;background:linear-gradient(120deg,#ffe2ad,#b88b4a);color:#182028;box-shadow:0 8px 25px #e4be7c25;font-weight:700}
+.bt:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 30px #e4be7c25;background-color:#28414c}
+:focus-visible{outline:3px solid #80e5cf;outline-offset:4px}
+.legado-brand{position:relative;z-index:4;display:flex;align-items:center;gap:12px;justify-content:space-between;max-width:1180px;margin:auto;padding:24px max(2vw,14px);border-bottom:1px solid #a8c6c422}
+.brand-mark{display:flex;gap:12px;align-items:center;color:#f4d399;font-weight:700;letter-spacing:.09em;font-size:13px;text-transform:uppercase}
+.brand-mark svg{width:39px;height:39px;flex:none}
+.brand-note{font-size:12px;color:#c6d0d3;letter-spacing:.13em;text-transform:uppercase}
+.brand-note::before{content:"";display:inline-block;width:6px;height:6px;border-radius:100%;background:var(--teal);box-shadow:0 0 16px var(--teal);margin-right:8px;vertical-align:2px}
+header{background:radial-gradient(ellipse at 50% 30%,#183a3b 0,#101f2c 40%,#080f19 78%);isolation:isolate}
+.copa{background:transparent;padding:clamp(38px,7vw,84px) max(5vw,18px) 22px;z-index:4}
+.copa .eyebrow{font-size:11px;font-weight:700;letter-spacing:.27em;text-transform:uppercase;color:#a7d9c7;margin:0 auto 16px}
+.copa h1{font-size:clamp(48px,8vw,100px);line-height:.99;color:#f9e5c0;text-shadow:0 0 40px #d5b07524;font-weight:500;letter-spacing:-.055em}
+.copa p{color:#c0d1d1;font-size:clamp(16px,2vw,20px);max-width:47ch;margin:20px auto 0}
+#cuenta{margin-top:30px;gap:9px}
+#cuenta span{width:86px;border:1px solid #d9c59b44;background:linear-gradient(135deg,#20333d,#101c28);border-radius:14px;padding:12px 0 10px;color:#c7d5db;font-size:12px;letter-spacing:.06em;font-variant-numeric:tabular-nums;box-shadow:0 12px 24px #0003}
+#cuenta b{font-family:Figtree,"Segoe UI",sans-serif;font-size:32px;font-weight:600;color:#f5d4a0}
+#falta{color:#9db6b8!important;text-transform:uppercase;letter-spacing:.14em;font-size:10px!important}
+.copa>button.bt{background:linear-gradient(100deg,#f6d59e,#ad7e42)!important;border:0!important;color:#182028!important;margin-top:25px!important;padding:14px 26px;letter-spacing:.02em}
+.borde,.gente,.suelo,.talla,.rayos,svg[style*="height:66px"]{display:none!important}
+.cielo{margin:0 auto;max-width:1180px;border:1px solid #7bbaa03b;border-bottom:0;border-radius:32px 32px 0 0;background:radial-gradient(ellipse at 50% 45%,#2b5e554a 0%,#0d2331 45%,#0c1824 75%);overflow:hidden;box-shadow:inset 0 1px #e6dbbc19}
+.cielo::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,#f4e0ad 0 1px,transparent 1.5px),radial-gradient(circle,#7bcabd55 0 1px,transparent 1.5px);background-size:89px 93px,139px 127px;background-position:15px 12px,39px 64px;opacity:.26;pointer-events:none}
+.cielo::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 78%,#080f19);pointer-events:none;z-index:1}
+.sol{top:39%;left:50%;z-index:0}
+.sol i{width:310px;height:310px;margin:-155px;border:1px solid #f2dcb85c;background:radial-gradient(circle,#e3dcb820,transparent 72%);box-shadow:0 0 65px #d2c69b19}
+.sol i:first-of-type{width:370px;height:370px;margin:-185px;border:1px solid #f2dcb82e;background:none;opacity:.65}
+.monte{opacity:.20;height:43%;bottom:0;filter:saturate(.35) hue-rotate(120deg)}
+.esc{height:clamp(510px,61vw,650px);max-width:1000px}
+.arbol{filter:drop-shadow(0 0 16px #7bddba44)}
+.colg{inset:36px 0 auto;gap:clamp(12px,4vw,46px);padding:0 12px}
+.colg li{animation:none;flex:0 1 102px}
+.colg i{width:1px;background:linear-gradient(#b9d5c600,#d6d5b5);height:32px}
+.colg li:nth-child(even) i{height:54px}
+.colg li:nth-child(3) i{height:17px}
+.colg svg{width:clamp(45px,7vw,62px);filter:saturate(.5) drop-shadow(0 0 11px #bddbac30)}
+.colg svg circle{fill:#173d3b;stroke:#c5d9b7;stroke-width:1.6}
+.colg svg rect{fill:#bd9859}.colg svg>path{stroke-opacity:.25}
+.colg b{background:none;color:#dfefd9;border:1px solid #b0d3bc42;font-weight:500;padding:5px 8px;border-radius:999px;margin-top:3px;font-size:12px;box-shadow:none;letter-spacing:.04em}
+.troncos{inset:clamp(190px,24vw,250px) 0 auto;gap:18px;padding:0 20px}
+.retrato{width:min(100%,280px);color:#f2f4f1}
+.marco{width:clamp(114px,22vw,206px);border:3px solid #f1d19b;box-shadow:0 0 0 7px #d8c78722,0 0 40px #f0cb8d2d;background:#1f4149}
+.placa{background:linear-gradient(135deg,#233c47ed,#122633f7);border:1px solid #b6c8bd43;box-shadow:0 10px 30px #0006;border-radius:17px;margin-top:12px;padding:13px 12px;color:#f3e1be}
+.placa b{font-family:"Playfair Display",Georgia,serif;font-size:clamp(18px,2vw,25px);font-weight:500}
+.placa span{color:#b7cdd0;font-size:14px}.placa .cta{background:#e1bd7a;color:#18242c;font-size:13px;border-radius:8px}
+.luz{background:#adffe1;box-shadow:0 0 12px #7cdbb9;animation-duration:17s}
+.legado-caption{margin:0 auto;max-width:none;position:absolute;z-index:3;bottom:24px;left:0;right:0;text-align:center;font-size:11px;color:#c5dacc;letter-spacing:.22em;text-transform:uppercase;font-weight:600}
+#aviso{border-top:1px solid #bda77488;background:#322720;color:#f3d9ad}
+.legado-nav{position:relative;z-index:5;display:flex;flex-wrap:wrap;justify-content:center;gap:9px;padding:20px 14px 30px;border-bottom:1px solid #8cabb225;background:#080f19}
+.legado-nav a{text-decoration:none;color:#dbe6dd;font-size:13px;font-weight:600;padding:8px 13px;border-radius:9px;border:1px solid #29444d;background:#132430}
+.legado-nav a:hover{border-color:var(--gold);color:var(--gold)}
+.siete,.dese,.cumple,.pie{background:transparent;color:var(--ink)}
+.siete{padding-bottom:64px;background:radial-gradient(ellipse at 15% 45%,#1a373b70,transparent 60%),#080f19}
+.siete figure{transform:none;background:#122430;padding:10px;border:1px solid #acbea243;border-radius:22px;box-shadow:var(--shadow)}
+.siete figure::before{display:none}
+.siete figure img{aspect-ratio:1.26/1;object-position:50% 40%;border-radius:15px;background:#19323c}
+.siete figcaption{font:500 17px/1.3 Figtree,sans-serif;color:#dec497;padding:14px 8px}
+.siete h2,.dese h2,.cumple h2,.pie h2{color:#f4dcaf}
+.siete p,.dese .in>p{color:var(--mut)}
+.lug{gap:17px 10px}
+.lug button{color:#e1ecdf}
+.lug .vac{border:1px dashed #7db7a7;color:var(--teal)}
+.av{border:2px solid #d7b67f;background:linear-gradient(135deg,#26484a,#16333c);box-shadow:0 6px 18px #0004;color:#eedbbb;font-family:Figtree,sans-serif}
+.dese, #ramas-section,#cumples-section,#datos-section{border-top:1px solid #8cabb222}
+.dese{background:linear-gradient(145deg,#10212e,#0b1722)}
+.des>*{background:linear-gradient(135deg,#20393f,#132631)!important;color:#f6e0b7!important;border:1px solid #739d9140;border-radius:19px;box-shadow:0 10px 30px #0003;min-height:178px}
+.des>*:nth-child(3n+2){background:linear-gradient(135deg,#3a3042,#1e2837)!important}
+.des>*:nth-child(3n){background:linear-gradient(135deg,#293a38,#102b35)!important}
+.des q{font-family:"Playfair Display",Georgia,serif;font-weight:500;line-height:1.3}
+.des .qn{color:#d4e3d9;font-weight:500}.des .tuyo{border:1px dashed #bace9b80;background:#101f2e!important}
+.rama{background:linear-gradient(155deg,#182e3a,#111f2b);border:1px solid #aec6b13d;border-radius:18px;padding:24px 14px 14px;box-shadow:0 10px 25px #0003}
+.rama::before{background:linear-gradient(90deg,transparent,#67c5ad 25%,#f0cb8d 50%,#67c5ad 75%,transparent);height:1px;top:0;border-radius:99px;left:14px;right:14px;box-shadow:0 0 15px #9fe3bd66}
+.pers:hover{background:#29414b}
+.nietos>li::before{border-color:#548c86;border-width:0 0 1px 1px}
+.nietos>li:not(:last-child)::after{border-left:1px solid #548c86}
+.mas{border:1px dashed #54796f;border-radius:18px;color:#f0cb8d}
+.cumple{background:radial-gradient(ellipse at 80% 0,#293d40 0,transparent 38%),#13212b;padding-top:64px!important}
+.prox{border:1px solid #cdbb8644;padding:19px;border-radius:19px;background:#0f222c}
+.prox .av{border:2px solid #e4c28e}.prox b{font-family:"Playfair Display",Georgia,serif;color:var(--gold)}
+.meses div{background:#172c37;border:1px solid #8db1a536;border-radius:15px}
+.meses h3{font-family:Figtree,sans-serif;letter-spacing:0;color:#e5c68d;font-size:15px;font-weight:700}
+.meses .hoy{background:#dcc18e;color:#13242c;border-color:#ffdb9e}.meses .hoy h3{color:#13242c}
+input,select,textarea{background:#112430;color:#f1f4f1;border:1px solid #42616b;border-radius:10px}
+input::placeholder,textarea::placeholder{color:#a5b6bf}
+table{border-collapse:separate;border-spacing:0;color:#e5edeb;font-size:14px}
+th{background:#172a35;border-bottom:1px solid #66867d;color:#e2c498;padding:13px 9px}
+td{border-bottom:1px solid #293d46;padding:13px 9px;overflow-wrap:anywhere}
+tr:nth-child(even) td{background:#101e29}
+.pie{background:radial-gradient(ellipse at 50% 100%,#244a49,transparent 60%),#0d1c26;border-top:1px solid #bca56944}
+.pie p{color:#c2cfd1}
+dialog{background:#0d1c28;color:#f1f3f0;border:1px solid #8fa7a555;box-shadow:0 24px 100px #000c;border-radius:21px}
+dialog::backdrop{background:#050a13d9;backdrop-filter:blur(4px)}
+.top{background:linear-gradient(120deg,#253b44,#142733);border-bottom:1px solid #d5c59b40}.top h2{color:#ecd5ae}
+.x{border:1px solid #a5c3c0;color:#f0d8a7;background:#162d37}.fin{background:#132630;border-color:#527e7c44}
+label,.lb,legend{color:#dce7e1}
+details{background:#162c37;border:1px solid #6b948d48}
+.op label,.ck{border:1px solid #4b686c}
+.op label:has(:checked),.ck:has(:checked){background:#27433e;border-color:#d6b77b}
+#toast{background:#142c33;border:1px solid #8fd7c4;box-shadow:0 12px 40px #0007}
+#puerta{background:
+ radial-gradient(ellipse at 50% 10%,#375d55aa,transparent 45%),
+ radial-gradient(circle at 13% 80%,#1a4b4a88,transparent 40%),
+ radial-gradient(circle at 85% 80%,#5f4e4a55,transparent 43%),#0a1520;
+ color:#f5ead7;isolation:isolate;padding:24px;z-index:25}
+#puerta::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(circle,#eddbc49c 0 1px,transparent 1.6px),radial-gradient(circle,#87dac96b 0 1px,transparent 1.6px);background-size:137px 119px,71px 83px;background-position:14px 21px,36px 47px;opacity:.34}
+#puerta::after{content:"";position:absolute;z-index:-1;width:min(90vw,670px);aspect-ratio:1;left:50%;top:50%;border-radius:50%;transform:translate(-50%,-50%);border:1px solid #d5ceac28;box-shadow:0 0 0 34px #d5ceac0b,0 0 0 70px #d5ceac09,inset 0 0 80px #8ec1b21a;pointer-events:none}
+#puerta form{width:min(480px,100%);padding:clamp(26px,5vw,48px);gap:18px;background:linear-gradient(155deg,#233c46f2,#142330f8 70%);color:#dde9e5;color-scheme:dark;border:1px solid #c9bf9780;box-shadow:0 30px 100px #030711b3,inset 0 1px #fce7b12e;border-radius:27px;text-align:center}
+#puerta .gate-mark{width:84px;height:84px;margin:0 auto 2px;color:#edca92;filter:drop-shadow(0 0 15px #dec39355)}
+#puerta .gate-mark svg{width:100%;height:100%;display:block}
+#puerta .gate-kicker{font-size:11px;color:#b7dfcb;text-transform:uppercase;letter-spacing:.23em;font-weight:700}
+#puerta h2{font-size:clamp(35px,7vw,48px);color:#f9e4bd;text-wrap:balance;line-height:1;letter-spacing:-.055em}
+#puerta p{font-size:15px;line-height:1.6;color:#cbd8db}
+#puerta label{font-size:13px;letter-spacing:.035em;color:#e3d3b7}
+#puerta input{color:#f7f4ed;background:#0d1d28;border-color:#718a876a;border-radius:10px;padding:13px;font-size:16px}
+#puerta .bt{border:0;border-radius:11px;font-weight:700;padding:13px;background:linear-gradient(110deg,#f9deb0,#b68c4b);color:#17222a}
+#puerta .err{color:#ffb3aa;min-height:0;margin:0}
+#puerta .gate-footer{font-size:11px;color:#a6bdbf;letter-spacing:.07em;padding-top:8px;border-top:1px solid #b6cbbe24}
+@media(max-width:600px){
+ .legado-brand{padding:17px 17px}.brand-mark{font-size:11px}.brand-mark svg{width:32px;height:32px}.brand-note{font-size:9px;letter-spacing:.075em}
+ .copa{padding-top:39px}.copa h1{font-size:clamp(42px,12vw,65px)}.copa p{margin-top:14px}
+ #cuenta{gap:6px;margin-top:23px}#cuenta span{width:65px;padding:8px 0;font-size:11px}#cuenta b{font-size:25px}
+ .cielo{border-radius:22px 22px 0 0;margin:0 10px}.esc{height:480px}.sol i{transform:scale(.75)}.sol i:first-of-type{transform:scale(.75)}
+ .colg{gap:3px;padding:0 5px;inset:22px 0 auto}.colg li{flex:1 1 20%}.colg b{font-size:10px;padding:3px 6px}.colg svg{width:min(49px,11vw)}
+ .troncos{inset:190px 0 auto;padding:0 8px;gap:10px}.marco{width:clamp(103px,29vw,146px)}.placa{padding:10px 6px;margin-top:13px}.placa b{font-size:17px}.placa span{font-size:13px}
+ .legado-caption{letter-spacing:.14em;font-size:9px;bottom:20px}.legado-nav{padding-top:14px;padding-bottom:20px}
+ .band{padding:40px 16px}.siete{padding-bottom:44px}.siete figure img{aspect-ratio:1.1/1}
+ .siete figcaption{font-size:15px}.lug{gap:12px 7px}.lug button{font-size:12px}.des q{font-size:23px}
+ .cumple{padding-top:40px!important}.prox{padding:12px;gap:13px}.prox .av{width:78px;height:78px}.meses div{padding:10px 9px}
+ dialog{border:0;border-radius:0}
+ #puerta{padding:15px}#puerta form{padding:25px 21px}
+}
+@media(max-width:350px){.brand-note{display:none}#cuenta span{width:57px}.colg b{font-size:9px;padding:3px 4px}.esc{height:452px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.luz{display:none}}
+</style></body></html>

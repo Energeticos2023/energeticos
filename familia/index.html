@@ -95,7 +95,7 @@ button,.bt{font:600 16px/1.2 Figtree,"Segoe UI",sans-serif;cursor:pointer}
 .des .qn{display:flex;gap:12px;align-items:center;font-weight:700;font-size:17px}.des .av{width:58px;height:58px;font-size:20px;border:3px solid #fff}
 .des .tuyo{background:rgb(18 8 31/.35);box-shadow:none;border:3px dashed var(--luz);color:#fff;font:400 23px/1.25 var(--tit);justify-content:center}.des .tuyo::after{display:none}
 </style></head><body>
-<div id="puerta" hidden><form id="pf"><h2>Familia Zeña Peche</h2><p>Abre el enlace que te enviaron por WhatsApp, o escribe la clave de la familia.</p><label for="p-clave">Clave familiar<input id="p-clave" autocapitalize="none" autocomplete="off" spellcheck="false"></label><button class="bt lleno" id="p-ok">Entrar</button><p class="err" id="p-err" role="alert"></p></form></div>
+<div id="puerta" hidden><form id="pf"><h2>Familia Zeña Peche</h2><p>Escribe la clave de la familia para entrar. Solicítala en privado a un familiar autorizado.</p><label for="p-clave">Clave familiar<input id="p-clave" autocapitalize="none" autocomplete="off" spellcheck="false"></label><button class="bt lleno" id="p-ok">Entrar</button><p class="err" id="p-err" role="alert"></p></form></div>
 <div id="intro" hidden role="dialog" aria-label="Bienvenida"><div class="pan"><img id="ifo" alt="Los siete hermanos Zeña Peche abrazados"></div><div class="pan com" id="icom" hidden><img id="ifc" alt="Papá y mamá sentados con sus siete hijos"></div><div class="pan pad" id="ipad" hidden><img id="ifp" alt="Papá y mamá sentados a la mesa"></div>
   <button id="salta" type="button">Saltar</button><div class="txt"><p>Dos raíces.</p><p>Siete hermanos.</p><p id="i3">Un solo corazón, rumbo al 2027.</p><button class="bt lleno" type="button" id="abre">Abrir nuestro árbol</button></div></div>
 <header class="hero" id="hero">
@@ -336,7 +336,7 @@ td{padding:12px 10px 12px 0;border-bottom:1px solid var(--line);vertical-align:t
 </style>
 <footer class="pie"><div class="in"><h2 id="pieT">Rumbo al 2027, siempre juntos</h2>
   <figure id="cfig"><img id="compl" alt="Papá y mamá sentados con sus siete hijos en casa"><figcaption>Papá, mamá y sus siete hijos</figcaption></figure>
-  <p>Entra quien tenga el enlace o la clave familiar, y todos podemos llenar y corregir las fichas. Aquí hay DNI, direcciones, fechas y fotos: no envíes el enlace a nadie que no sea de la familia.</p>
+  <p>Para entrar necesitas la clave familiar. Todos podemos llenar y corregir las fichas. Comparte el enlace únicamente con familiares y entrega la clave por separado, en privado.</p>
   <p class="fila"><a class="bt lleno" id="inv" target="_blank" rel="noopener">Enviar a un familiar por WhatsApp</a><button class="bt" type="button" id="cerrar">Salir en este equipo</button></p></div>
   <svg class="sale" viewBox="0 0 1600 430" role="img" aria-label="Una familia de la mano camina hacia el amanecer"><circle cx="800" cy="330" r="300" fill="#ffd98a" opacity=".55"/><circle cx="800" cy="330" r="225" fill="#fff3c9"/><path fill="#c9476a" d="M0 330Q200 250 420 306T860 296T1290 300T1600 270V430H0Z" opacity=".55"/><path fill="#7c2670" d="M0 366Q260 306 560 340T1100 332T1600 336V430H0Z"/><g id="gente" transform="translate(330 214) scale(1.42)"></g><path fill="#241a5c" d="M0 392Q380 346 800 368T1600 380V430H0Z"/></svg></footer>
 <script>
@@ -612,7 +612,7 @@ const aviso=t=>{$('aviso').firstElementChild.textContent=t||'';$('aviso').hidden
 const guarda=v=>{try{v==null?localStorage.removeItem('familia-clave'):localStorage.setItem('familia-clave',v)}catch{}},guardada=()=>{try{return localStorage.getItem('familia-clave')||''}catch{return''}};
 function puerta(t){$('p-err').textContent=t||'';$('puerta').hidden=false;if($('form').open){$('form').close();F&&(F.espera=true)}$('ficha').close();$('p-clave').focus()}
 const llaveN=t=>norm(t).replace(/\s+/g,'-');
-const invita=()=>{const u=location.origin+location.pathname+'#clave='+encodeURIComponent(clave);$('inv').href='https://wa.me/?text='+encodeURIComponent('Esta es la página de nuestra familia. Entra, busca tu ficha y completa tus datos con tu foto:\n'+u)};
+const invita=()=>{const u=location.origin+location.pathname;$('inv').href='https://wa.me/?text='+encodeURIComponent('Esta es la página de nuestra familia. Solicita la clave de acceso en privado, entra, busca tu ficha y completa tus datos con tu foto:\n'+u)};
 let leyendo;
 function leerTodo(){return leyendo??=(async()=>{const d=await(await api('/datos?v='+ver)).json();ver=d.v;if(!d.igual){P.clear();d.personas.forEach(p=>P.set(p.id,p))}const antes=okP;okP=true;aviso('');if(!d.igual||!antes)pintar();if(d.abrazos)verAbz(d.abrazos);if(!antes)bienvenida()})().finally(()=>leyendo=null)}
 async function entrar(){try{await leerTodo();guarda(clave);invita();$('puerta').hidden=true;$('p-clave').value='';if(F?.espera){F.espera=false;$('form').showModal()}return true}catch(e){if(e?.code!=='clave')aviso('No hay conexión con los datos. Se reintentará solo.');return false}}

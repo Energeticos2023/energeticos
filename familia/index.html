@@ -379,6 +379,7 @@ dl{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;margin:0}dt{font-siz
     <div class="campos">
       <div class="todo fotob"><span class="marco" id="f-prev"></span><div id="fotoc" class="fila"><input type="file" id="f-foto" accept="image/jpeg,image/png,image/webp"><label class="bt" for="f-foto" style="display:inline-flex;font-size:16px">Elegir foto</label><button class="bt" type="button" id="f-qf">Quitar</button></div></div>
       <label class="todo" id="l-vin" for="f-vin">Lugar en el árbol<select id="f-vin"></select></label>
+      <label class="todo" id="l-solo" for="f-solo" style="display:flex;gap:12px;align-items:center" hidden><input type="checkbox" id="f-solo" style="width:24px;height:24px;flex:none">Ubicar solo junto a su papá o su mamá, no bajo su pareja actual</label>
       <label class="todo" for="f-nombres">Nombres<input id="f-nombres" placeholder="Todos los nombres, como en el DNI"></label>
       <label for="f-paterno">Apellido paterno<input id="f-paterno"></label>
       <label for="f-materno">Apellido materno<input id="f-materno"></label>
@@ -398,7 +399,6 @@ dl{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;margin:0}dt{font-siz
       <label for="f-cel">Celular<input id="f-cel" type="tel"></label>
       <label for="f-correo">Correo<input id="f-correo" type="email"></label>
       <label class="todo" for="f-deseo">Mi deseo para la familia en el 2027<textarea id="f-deseo" rows="2" maxlength="300"></textarea></label>
-      <label class="todo" for="f-otrop">Su mamá o su papá, si no es la pareja que figura en el árbol<input id="f-otrop" maxlength="80" placeholder="Nombre de su mamá o de su papá"></label>
       <label class="todo" for="f-logro">Un logro que nos enorgullece<input id="f-logro" maxlength="180" placeholder="Por ejemplo: primer puesto en tercer grado"></label>
       <div class="todo fotob"><img id="f-lprev" alt="Foto del logro" hidden style="width:120px;height:120px;object-fit:cover;border-radius:16px"><div class="fila"><input type="file" id="f-lfoto" class="arch" accept="image/jpeg,image/png,image/webp"><label class="bt" for="f-lfoto" style="display:inline-flex;font-size:16px">Foto del logro</label><button class="bt" type="button" id="f-lq">Quitar</button></div></div>
       <label class="todo" for="f-nota">Un recuerdo o una historia<textarea id="f-nota" rows="3"></textarea></label>
@@ -415,7 +415,7 @@ const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=
 const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const GRADO=['Sin estudios','Inicial','Primaria incompleta','Primaria completa','Secundaria incompleta','Secundaria completa','Superior técnica incompleta','Superior técnica completa','Superior universitaria incompleta','Superior universitaria completa','Bachiller','Título profesional','Maestría','Doctorado'];
 const CIVIL=['Soltero(a)','Casado(a)','Conviviente','Viudo(a)','Divorciado(a)'],SANGRE=['O+','O-','A+','A-','B+','B-','AB+','AB-'];
-const PUB=['nombres','paterno','materno','apodo','grado','ocup','lugar','vive','civil','nota','deseo','logro','otrop'],RES=['dni','cel','correo','sangre','dir'],FEC=['dia','mes','anio','fdia','fmes','fanio'];
+const PUB=['nombres','paterno','materno','apodo','grado','ocup','lugar','vive','civil','nota','deseo','logro'],RES=['dni','cel','correo','sangre','dir'],FEC=['dia','mes','anio','fdia','fmes','fanio'];
 const opts=(a,v0)=>`<option value="">${v0}</option>`+a.map((t,i)=>`<option value="${v0==='Mes'?i+1:esc(t)}">${esc(t)}</option>`).join('');
 $('f-mes').innerHTML=$('f-fmes').innerHTML=opts(MES,'Mes');$('f-grado').innerHTML=opts(GRADO,'Elegir');$('f-civil').innerHTML=opts(CIVIL,'Elegir');$('f-sangre').innerHTML=opts(SANGRE,'No sé');
 
@@ -450,7 +450,7 @@ function nivel(p,v=new Set()){if(!p||v.has(p.id))return null;v.add(p.id);if(p.vi
 function parentesco(p){if(p.id==='papa')return'Papá';if(p.id==='mama')return'Mamá';const n=nivel(p);if(n==null)return'Por ubicar en el árbol';
   if(p.vin==='pareja'){const d=P.get(p.de);return`${sx(p,n===1?'Yerno':'Esposo',n===1?'Nuera':'Esposa')}, pareja de ${corto(d)}`}
   return[,sx(p,'Hijo','Hija'),sx(p,'Nieto','Nieta'),sx(p,'Bisnieto','Bisnieta'),sx(p,'Tataranieto','Tataranieta')][n]||'Descendiente'}
-const previos=id=>hijos(id).filter(h=>h.otrop),comunes=id=>hijos(id).filter(h=>!h.otrop),padresT=p=>p.otrop&&P.get(p.de)?`${sx(p,'Hijo','Hija')} de ${corto(P.get(p.de))} y ${p.otrop}`:'';
+const previos=id=>hijos(id).filter(h=>h.otrop),comunes=id=>hijos(id).filter(h=>!h.otrop);
 function recorrido(){const o=[],ir=p=>{o.push(p);previos(p.id).forEach(ir);parejas(p.id).forEach(x=>o.push(x));comunes(p.id).forEach(ir)};['papa','mama'].forEach(i=>P.has(i)&&o.push(P.get(i)));hijos('troncos').forEach(ir);const s=new Set(o.map(p=>p.id));for(const p of P.values())if(!s.has(p.id))o.push(p);return o}
 function faltan(p){const r=R.get(p.id)||{},f=[];if(!p.foto)f.push('foto');if(!p.paterno||!p.materno)f.push('apellidos');if(puede&&!r.dni)f.push('DNI');if(!p.sexo)f.push('sexo');if(!(p.dia&&p.mes&&p.anio))f.push('nacimiento');if(!p.grado)f.push('grado de instrucción');return f}
 const lista=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' y '+a.at(-1);
@@ -459,7 +459,7 @@ const lista=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' y '+a.at(-1);
 const SIL={papa:'<path fill="#241a5c" d="M10 200Q14 138 100 138T190 200Z"/><path fill="#c98d62" d="M82 112h36v34q-18 14-36 0Z"/><circle cx="100" cy="84" r="42" fill="#dca377"/><path fill="#33241b" d="M56 82Q52 34 100 34T144 82Q136 60 112 58T66 64Q58 70 56 82Z"/>',mama:'<path fill="#33241b" d="M48 150Q40 32 100 32T152 150Z"/><path fill="#d4145a" d="M12 200Q18 142 100 142T188 200Z"/><path fill="#c98d62" d="M84 112h32v36q-16 14-32 0Z"/><circle cx="100" cy="86" r="38" fill="#dca377"/><path fill="#33241b" d="M60 88Q58 46 100 46T140 88Q130 66 104 58Q78 70 60 88Z"/>'};
 const sil=k=>`<svg viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="#cdbdf0"/>${SIL[k]||SIL.papa}</svg>`;
 function tronco(id,t){const p=P.get(id);return`<button class="retrato" type="button" id="t${id}" data-k="t${id}" ${p?`data-ver="${id}"`:`data-form="${id}"`}><span class="marco">${p?.foto?`<img ${src(p.foto)} alt="Foto de ${esc(nombre(p))}">`:sil(id)}</span><span class="placa"><b>${p?esc(nombre(p)):t}</b>${p?`<i>${esc([t,edadT(p)].filter(Boolean).join(', '))}</i>`:'<span class="cta">Llenar sus datos</span>'}</span></button>`}
-function pers(p){const f=faltan(p);return`<button class="pers" type="button" data-k="p${esc(p.id)}" data-ver="${esc(p.id)}">${av(p)}<span><b>${esc(nombre(p))}</b><span>${esc([parentesco(p),edadT(p)].filter(Boolean).join(', '))}</span>${padresT(p)?`<span>${esc(padresT(p))}</span>`:''}${puede&&f.length?`<span>En blanco: ${esc(lista(f))}</span>`:''}</span></button>`}
+function pers(p){const f=faltan(p);return`<button class="pers" type="button" data-k="p${esc(p.id)}" data-ver="${esc(p.id)}">${av(p)}<span><b>${esc(nombre(p))}</b><span>${esc([parentesco(p),edadT(p)].filter(Boolean).join(', '))}</span>${puede&&f.length?`<span>En blanco: ${esc(lista(f))}</span>`:''}</span></button>`}
 /* corazón familiar: cada persona tiene su lugar en la copa y un hilo de luz que la une a sus padres */
 let firma='';
 function corazon(h,todos){const n=todos.length,uno=i=>(P.get(i)?.nombres||'');
@@ -518,9 +518,9 @@ function tabla(){const q=norm($('busca').value),t=recorrido(),r=t.filter(p=>!q||
   $('sinfilas').textContent=r.length?'':t.length?'Nadie coincide con esa búsqueda.':'La lista se arma sola con cada ficha que guardes.'}
 $('busca').oninput=tabla;$('verdni').onclick=()=>{dni=!dni;$('verdni').textContent=dni?'Ocultar DNI':'Mostrar DNI';tabla()};
 
-function datos(p){const r=R.get(p.id)||{};return[['Nombres',p.nombres],['Apellido paterno',p.paterno],['Apellido materno',p.materno],['Le dicen',p.apodo],['Parentesco',parentesco(p)],[P.get(p.de)?.sexo==='F'?'Papá':'Mamá',p.vin==='hijo'?p.otrop:''],['DNI',r.dni,puede],['Sexo',p.sexo==='M'?'Masculino':p.sexo==='F'?'Femenino':''],['Fecha de nacimiento',fecha(p.dia,p.mes,p.anio),1],['Edad',edadT(p)],['Fallecimiento',p.fall?fecha(p.fdia,p.fmes,p.fanio):''],['Grado de instrucción',p.grado,1],['Profesión u ocupación',p.ocup,1],['Lugar de nacimiento',p.lugar],['Dirección',p.fall?'':r.dir,puede&&!p.fall],['Ciudad donde vive',p.fall?'':p.vive],['Estado civil',p.civil],['Celular',r.cel,puede&&!p.fall],['Correo',r.correo],['Grupo sanguíneo',r.sangre]].filter(x=>x[1]||x[2])}
+function datos(p){const r=R.get(p.id)||{};return[['Nombres',p.nombres],['Apellido paterno',p.paterno],['Apellido materno',p.materno],['Le dicen',p.apodo],['Parentesco',parentesco(p)],['DNI',r.dni,puede],['Sexo',p.sexo==='M'?'Masculino':p.sexo==='F'?'Femenino':''],['Fecha de nacimiento',fecha(p.dia,p.mes,p.anio),1],['Edad',edadT(p)],['Fallecimiento',p.fall?fecha(p.fdia,p.fmes,p.fanio):''],['Grado de instrucción',p.grado,1],['Profesión u ocupación',p.ocup,1],['Lugar de nacimiento',p.lugar],['Dirección',p.fall?'':r.dir,puede&&!p.fall],['Ciudad donde vive',p.fall?'':p.vive],['Estado civil',p.civil],['Celular',r.cel,puede&&!p.fall],['Correo',r.correo],['Grupo sanguíneo',r.sangre]].filter(x=>x[1]||x[2])}
 function ficha(id){const p=P.get(id);if(!p)return;viendo=id;$('fi-t').textContent=corto(p);
-  const f=faltan(p);$('fi-c').innerHTML=`<div class="gr">${av(p)}<div><h3>${esc(nombre(p))}</h3><p>${esc([parentesco(p),edadT(p)].filter(Boolean).join(', '))}</p>${padresT(p)?`<p>${esc(padresT(p))}</p>`:''}${puede&&f.length?`<p style="color:var(--mut)">En blanco: ${esc(lista(f))}</p>`:''}</div></div><dl>${datos(p).map(([a,b])=>`<div><dt>${a}</dt><dd>${b?esc(b):'<span style="color:var(--mut);font-weight:400">En blanco</span>'}</dd></div>`).join('')}</dl>${p.deseo?`<p class="nota" style="font:400 21px/1.3 var(--tit);background:#ffe08a;color:#3a0d14">${esc(p.deseo)}</p>`:''}${p.logro||p.logrofoto?`<div class="nota">${p.logrofoto?`<img ${src(p.logrofoto)} alt="${esc('Logro de '+corto(p))}" style="display:block;width:100%;max-height:70vh;object-fit:contain;border-radius:12px;margin-bottom:${p.logro?12:0}px">`:''}${p.logro?`<b style="font:400 21px/1.25 var(--tit);color:var(--indigo)">${esc(p.logro)}</b>`:''}</div>`:''}${p.nota?`<p class="nota">${esc(p.nota)}</p>`:''}`;
+  const f=faltan(p);$('fi-c').innerHTML=`<div class="gr">${av(p)}<div><h3>${esc(nombre(p))}</h3><p>${esc([parentesco(p),edadT(p)].filter(Boolean).join(', '))}</p>${puede&&f.length?`<p style="color:var(--mut)">En blanco: ${esc(lista(f))}</p>`:''}</div></div><dl>${datos(p).map(([a,b])=>`<div><dt>${a}</dt><dd>${b?esc(b):'<span style="color:var(--mut);font-weight:400">En blanco</span>'}</dd></div>`).join('')}</dl>${p.deseo?`<p class="nota" style="font:400 21px/1.3 var(--tit);background:#ffe08a;color:#3a0d14">${esc(p.deseo)}</p>`:''}${p.logro||p.logrofoto?`<div class="nota">${p.logrofoto?`<img ${src(p.logrofoto)} alt="${esc('Logro de '+corto(p))}" style="display:block;width:100%;max-height:70vh;object-fit:contain;border-radius:12px;margin-bottom:${p.logro?12:0}px">`:''}${p.logro?`<b style="font:400 21px/1.25 var(--tit);color:var(--indigo)">${esc(p.logro)}</b>`:''}</div>`:''}${p.nota?`<p class="nota">${esc(p.nota)}</p>`:''}`;
   const i=esc(id),l=p.vin!=='tronco';$('fi-b').innerHTML=`<button class="bt lleno" type="button" data-form="${i}">Editar</button>${p.vin==='hijo'?`<button class="bt" type="button" data-nuevo="hijo:${i}">Agregar a su hijo o hija</button><button class="bt" type="button" data-nuevo="pareja:${i}">Agregar a su pareja</button>`:''}${l?`<button class="bt" type="button" data-borrar="${i}">Eliminar</button>`:''}`;
   if(!$('ficha').open)$('ficha').showModal()}
 $('ficha').onclose=()=>viendo=null;
@@ -532,6 +532,7 @@ function sugerir(){if(!F?.nuevo||F.id==='papa'||F.id==='mama')return;const[v,de]
   if(v==='hijo'&&de==='troncos'){a=P.get('papa')?.paterno||'Zeña';b=P.get('mama')?.paterno||'Peche'}
   else if(v==='hijo'){const x=P.get(de),y=parejas(de)[0];if(x){if(x.sexo==='F'){a=y?.paterno||'';b=x.paterno||''}else{a=x.paterno||'';b=y?.paterno||''}}}
   if(F.ap!==false){$('f-paterno').value=a;$('f-materno').value=b}}
+const verSolo=()=>{const[v,de]=$('f-vin').value.split(':');$('l-solo').hidden=$('l-vin').hidden||v!=='hijo'||!parejas(de).length};
 function abrir(id,vin){
   if(!okP){toast('Los datos todavía están cargando. Intenta en unos segundos.');return}
   const p=id?P.get(id):null,r=(id&&R.get(id))||{},t=id==='papa'||id==='mama';
@@ -542,14 +543,14 @@ function abrir(id,vin){
   $('f-vin').innerHTML=`<optgroup label="Hijo o hija de">${o('hijo:troncos','Papá y mamá')}${g.map(q=>o('hijo:'+q.id,nombre(q))).join('')}</optgroup><optgroup label="Esposo, esposa o pareja de">${g.map(q=>o('pareja:'+q.id,nombre(q))).join('')}</optgroup>`;
   $('f-vin').value=p&&!t?p.vin+':'+p.de:vin||'hijo:troncos';if(!$('f-vin').value)$('f-vin').value='hijo:troncos';
   if(p)poner({...p,...r});else{if(id==='papa'){$('f-paterno').value='Zeña';$('f-sm').checked=true}if(id==='mama'){$('f-paterno').value='Peche';$('f-sf').checked=true}sugerir()}
-  verFoto();verLogro();calc();$('form').showModal();$('form').scrollTop=0;if(!p)$('f-nombres').focus({preventScroll:true});
+  verSolo();verFoto();verLogro();calc();$('form').showModal();$('form').scrollTop=0;if(!p)$('f-nombres').focus({preventScroll:true});
 }
-function poner(d){for(const c of[...PUB,...RES,...FEC])if(d[c]!=null)$('f-'+c).value=d[c];if(d.sexo)$(d.sexo==='M'?'f-sm':'f-sf').checked=true;if(d.fall!=null)$('f-fall').checked=!!d.fall;$('fallf').hidden=!$('f-fall').checked}
-function leer(){const d={};for(const c of PUB)d[c]=$('f-'+c).value.trim();for(const c of FEC)d[c]=parseInt($('f-'+c).value,10)||null;d.sexo=$('f-sm').checked?'M':$('f-sf').checked?'F':'';d.fall=$('f-fall').checked;if(!d.fall)d.fdia=d.fmes=d.fanio=null;const r={};for(const c of RES)r[c]=$('f-'+c).value.trim();return{d,r}}
+function poner(d){for(const c of[...PUB,...RES,...FEC])if(d[c]!=null)$('f-'+c).value=d[c];if(d.sexo)$(d.sexo==='M'?'f-sm':'f-sf').checked=true;if(d.fall!=null)$('f-fall').checked=!!d.fall;$('f-solo').checked=!!d.otrop;$('fallf').hidden=!$('f-fall').checked}
+function leer(){const d={};for(const c of PUB)d[c]=$('f-'+c).value.trim();for(const c of FEC)d[c]=parseInt($('f-'+c).value,10)||null;d.sexo=$('f-sm').checked?'M':$('f-sf').checked?'F':'';d.fall=$('f-fall').checked;d.otrop=!$('l-solo').hidden&&$('f-solo').checked?'familia':'';if(!d.fall)d.fdia=d.fmes=d.fanio=null;const r={};for(const c of RES)r[c]=$('f-'+c).value.trim();return{d,r}}
 const error=t=>{$('f-err').textContent=t;$('f-err').hidden=!t};
 function verFoto(){const u=F.url||F.foto;$('f-prev').innerHTML=F.url?`<img src="${F.url}" alt="Foto elegida">`:F.foto?`<img ${src(F.foto)} alt="Foto actual">`:sil($('f-sf').checked?'mama':'papa');$('f-qf').hidden=!u}
 function calc(){const{d}=leer(),e=edadT(d);$('f-edad').textContent=e&&e!=='Falleció'?(d.fall?e:`Tiene ${e}`)+'.':'La edad y el cumpleaños se calculan solos.';$('fallf').hidden=!d.fall}
-$('fo').addEventListener('input',e=>{if(e.target.id!=='wa-t')sucio=true;if(/paterno|materno/.test(e.target.id))F.ap=false;if(e.target.id==='f-vin')sugerir();if(e.target.name==='sexo'&&!F.url&&!F.foto)verFoto();calc()});
+$('fo').addEventListener('input',e=>{if(e.target.id!=='wa-t')sucio=true;if(/paterno|materno/.test(e.target.id))F.ap=false;if(e.target.id==='f-vin'){sugerir();verSolo()}if(e.target.name==='sexo'&&!F.url&&!F.foto)verFoto();calc()});
 $('f-foto').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;error('');try{F.blob=await reducir(f);if(F.url)URL.revokeObjectURL(F.url);F.url=URL.createObjectURL(F.blob);sucio=true;verFoto()}catch{error('No pude abrir esa imagen. Prueba con una foto JPG o PNG.')}};
 const verLogro=()=>{const u=F.lurl||F.lfoto,i=$('f-lprev');i.hidden=$('f-lq').hidden=!u;if(F.lurl)i.src=F.lurl;else if(F.lfoto)Promise.resolve(foto(F.lfoto)).then(x=>{if(F&&!F.lurl)i.src=x}).catch(()=>{})};
 $('f-lfoto').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;error('');try{F.lblob=await reducir(f);if(F.lurl)URL.revokeObjectURL(F.lurl);F.lurl=URL.createObjectURL(F.lblob);sucio=true;verLogro()}catch{error('No pude abrir esa imagen. Prueba con una foto JPG o PNG.')}};

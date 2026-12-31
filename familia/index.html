@@ -170,7 +170,7 @@ function tejer(){const M={v:[],i:[]};
 let nodos=[],Sl=0;const CASA=[[-.72,.33],[-.26,.4],[.26,.4],[.72,.33],[-.46,-.12],[.02,-.08],[.48,-.12]];
 function acomodar(L){Sl=S;const id=new Map(L.map(n=>[n.id,n]));L.forEach(n=>{n.par=n.de&&id.get(n.de)!==n?id.get(n.de)||null:null});
   /* tamaño: tan grandes como quepan; si no caben con nombre, los descendientes muestran solo la foto */
-  const area=(k,sin)=>{hero.classList.toggle('lleno',sin);L.forEach(n=>{n.dd=(n.niv===1?.3:sin?.235:.2)*k;n.el.style.setProperty('--d',n.dd*S+'px')});return L.reduce((a,n)=>{n.w=(n.el.offsetWidth*1.12+2)/2/S;n.h=(n.el.offsetHeight*1.1+1)/2/S;n.sin=sin&&n.niv>1;n.r=Math.max(n.w,n.h)*.94;return a+(n.sin?3.14*n.w*n.w:4*n.w*n.h)},0)};
+  const area=(k,sin)=>{hero.classList.toggle('lleno',sin);L.forEach(n=>{n.dd=(n.niv===1?.3:sin?.235:.2)*k;n.el.style.setProperty('--d',n.dd*S+'px')});return L.reduce((a,n)=>{n.w=(Math.max(n.el.offsetWidth,n.el.querySelector('b')?.offsetWidth||0)*1.1+2)/2/S;n.h=(n.el.offsetHeight*1.1+1)/2/S;n.sin=sin&&n.niv>1;n.r=Math.max(n.w,n.h)*.94;return a+(n.sin?3.14*n.w*n.w:4*n.w*n.h)},0)};
   let k=1.04,a;do a=area(k-=.04,false);while(a>1.24&&k>(ancho?.6:.84));if(!ancho&&a>1.26){k=1.12;do a=area(k-=.04,true);while(a>1.36&&k>.6)}
   /* las familias grandes van donde hay más sitio */
   const peso=n=>L.filter(m=>{let q=m,v=0;while(q.par&&v++<9)q=q.par;return q===n&&m!==n}).length,ord=L.filter(n=>!n.par).sort((a,b)=>peso(b)-peso(a)),sit=[5,4,6,1,2,0,3];
@@ -309,6 +309,7 @@ const pide=()=>{r||=requestAnimationFrame(luz)};addEventListener('scroll',pide,{
 h2+p{margin-top:14px}.cab{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:end;margin-bottom:clamp(24px,4vw,46px)}.cab h2,.anio h2{color:var(--indigo)}
 .alba{background:linear-gradient(var(--alba),#fff3e4 60%,#ffe7b8)}.alba .cab{margin-top:-24px}
 .ramas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));column-gap:22px;grid-auto-rows:2px;grid-auto-flow:dense;align-items:start}
+.ramaf{margin:-6px -4px 12px}.ramaf img{display:block;width:100%;aspect-ratio:1.19;object-fit:cover;border-radius:22px;background:var(--soft)}.ramaf figcaption{font:400 22px/1.2 var(--tit);color:var(--rosa);text-align:center;margin-top:12px}
 .rama{background:#fff;border-radius:30px;padding:18px 16px 18px}
 .par{display:grid;gap:4px}
 .pers{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:none;border:0;border-radius:18px;padding:8px;color:inherit;font-weight:400;min-height:64px}
@@ -426,6 +427,7 @@ dl{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;margin:0}dt{font-siz
       <label class="todo" for="f-deseo">Mi deseo para la familia en el 2027<textarea id="f-deseo" rows="2" maxlength="300"></textarea></label>
       <label class="todo" for="f-logro">Un logro que nos enorgullece<input id="f-logro" maxlength="180" placeholder="Por ejemplo: primer puesto en tercer grado"></label>
       <div class="todo fotob"><img id="f-lprev" alt="Foto del logro" hidden style="width:120px;height:120px;object-fit:cover;border-radius:16px"><div class="fila"><input type="file" id="f-lfoto" class="arch" accept="image/jpeg,image/png,image/webp"><label class="bt" for="f-lfoto" style="display:inline-flex;font-size:16px">Foto del logro</label><button class="bt" type="button" id="f-lq">Quitar</button></div></div>
+      <div class="todo fotob" id="f-rama"><img id="f-rprev" alt="Foto de su familia" hidden style="width:120px;height:120px;object-fit:cover;border-radius:16px"><div class="fila"><input type="file" id="f-rfoto" class="arch" accept="image/jpeg,image/png,image/webp"><label class="bt" for="f-rfoto" style="display:inline-flex;font-size:16px">Foto con su pareja e hijos</label><button class="bt" type="button" id="f-rq">Quitar</button></div></div>
       <label class="todo" for="f-nota">Un recuerdo o una historia<textarea id="f-nota" rows="3"></textarea></label>
     </div></div>
   <div class="fin"><span class="err" id="f-err" role="alert" hidden></span><button class="bt lleno" id="f-ok">Guardar ficha</button><button class="bt" type="button" id="f-no">Cancelar</button></div>
@@ -509,13 +511,14 @@ $('caras').onclick=e=>{const b=e.target.closest('[data-soy]');if(b){$('quien').c
 function bienvenida(){let v='';const d=new Date().toDateString();try{v=localStorage.getItem('familia-intro2')}catch{}if(v===d)return crecer();
   const t=setTimeout(crecer,6000);Promise.all([foto('familia'),foto('padres').catch(()=>''),foto('completa').catch(()=>'')]).then(([u,pa,co])=>{if(co){$('ifc').src=co;$('icom').hidden=false}clearTimeout(t);const i=$('intro');$('ifo').src=u;if(pa){$('ifp').src=pa;$('ipad').hidden=false}i.hidden=false;try{localStorage.setItem('familia-intro2',d)}catch{}i.tabIndex=-1;i.focus({preventScroll:true});const fin=()=>{i.classList.add('fuera');scrollTo(0,0);crecer();setTimeout(()=>i.remove(),1100)};$('abre').onclick=$('salta').onclick=fin}).catch(()=>{clearTimeout(t);crecer()})}
 const nudo=(p,v)=>{if(v.has(p.id))return'';v.add(p.id);const l=h=>h.length?`<ul class="nietos chico">${h.map(x=>`<li>${nudo(x,v)}</li>`).join('')}</ul>`:'',y=parejas(p.id).map(x=>{v.add(x.id);return pers(x)}).join('');return y&&previos(p.id).length?`<div class="par">${pers(p)}</div>${l(previos(p.id))}<div class="par" style="margin-top:10px">${y}</div>${l(comunes(p.id))}`:`<div class="par">${pers(p)}${y}</div>${l(hijos(p.id))}`};
+const hogar=p=>{const q=[...P.values()].find(x=>x.vin==='pareja'&&x.de===p.id);if(!q)return`La familia de ${corto(p)}`;const[a,b]=p.sexo==='F'?[q,p]:[p,q];return`Familia ${[a.paterno,b.paterno].filter(Boolean).join(' ')}`};
 const encajar=()=>{for(const e of $('ramas').children){const w=e.style;w.gridRowEnd='';w.gridRowEnd='span '+Math.ceil((e.offsetHeight+22)/2)}};let anR=0;new ResizeObserver(()=>{const w=$('ramas').offsetWidth;if(w!==anR){anR=w;encajar()}}).observe($('ramas'));document.fonts?.ready.then(encajar);
 function pintar(){
   const k=document.activeElement?.dataset?.k,todos=recorrido(),v=new Set(['papa','mama']);
   $('troncos').innerHTML=tronco('papa','Papá')+tronco('mama','Mamá');Arbol.pide();
   const h=hijos('troncos'),n=todos.filter(p=>nivel(p)===2&&p.vin==='hijo').length;
   $('resumen').textContent=todos.length?[todos.length===1?'1 persona registrada':`${todos.length} personas registradas`,h.length&&(h.length===1?'1 hijo':`${h.length} hijos`),n&&(n===1?'1 nieto':`${n} nietos`)].filter(Boolean).join(', '):'';
-  let t=h.map(p=>`<article class="rama">${nudo(p,v)}</article>`).join('');
+  let t=h.map(p=>`<article class="rama">${p.ramafoto?`<figure class="ramaf"><img ${src(p.ramafoto)} alt="${esc(hogar(p))}"><figcaption>${esc(hogar(p))}</figcaption></figure>`:''}${nudo(p,v)}</article>`).join('');
   t+=`<button class="mas" type="button" data-e data-k="mas" data-nuevo="hijo:troncos">Agregar hijo o hija</button>`;
   const sueltos=todos.filter(p=>!v.has(p.id));if(sueltos.length)t+=`<article class="rama"><h3>Por ubicar en el árbol</h3>${sueltos.map(pers).join('')}</article>`;
   if(!puede&&!h.length)t=`<p>Todavía no hay hijos registrados.</p>`;
@@ -617,7 +620,7 @@ $('busca').oninput=tabla;$('verdni').onclick=()=>{dni=!dni;$('verdni').textConte
 
 function datos(p){const r=R.get(p.id)||{};return[['Nombres',p.nombres],['Apellido paterno',p.paterno],['Apellido materno',p.materno],['Le dicen',p.apodo],['Parentesco',parentesco(p)],['DNI',r.dni,puede],['Sexo',p.sexo==='M'?'Masculino':p.sexo==='F'?'Femenino':''],['Fecha de nacimiento',fecha(p.dia,p.mes,p.anio),1],['Edad',edadT(p)],['Fallecimiento',p.fall?fecha(p.fdia,p.fmes,p.fanio):''],['Grado de instrucción',p.grado,1],['Profesión u ocupación',p.ocup,1],['Lugar de nacimiento',p.lugar],['Dirección',p.fall?'':r.dir,puede&&!p.fall],['Ciudad donde vive',p.fall?'':p.vive],['Estado civil',p.civil],['Celular',r.cel,puede&&!p.fall],['Correo',r.correo],['Grupo sanguíneo',r.sangre]].filter(x=>x[1]||x[2])}
 function ficha(id){const p=P.get(id);if(!p)return;viendo=id;$('fi-t').textContent=corto(p);
-  const f=faltan(p);$('fi-c').innerHTML=`<div class="gr">${av(p)}<div><h3>${esc(nombre(p))}</h3><p>${esc([parentesco(p),edadT(p)].filter(Boolean).join(', '))}</p>${puede&&f.length?`<p style="color:var(--mut)">En blanco: ${esc(lista(f))}</p>`:''}</div></div><dl>${datos(p).map(([a,b])=>`<div><dt>${a}</dt><dd>${b?esc(b):'<span style="color:var(--mut);font-weight:400">En blanco</span>'}</dd></div>`).join('')}</dl>${V.get(p.id)?.length?`<p class="nota">Sus valores: <b>${esc(lista(V.get(p.id).map(valor)))}</b></p>`:''}${p.deseo?`<p class="nota" style="font:400 21px/1.3 var(--tit);background:#ffe08a;color:#3a0d14">${esc(p.deseo)}</p>`:''}${p.logro||p.logrofoto?`<div class="nota">${p.logrofoto?`<img ${src(p.logrofoto)} alt="${esc('Logro de '+corto(p))}" style="display:block;width:100%;max-height:70vh;object-fit:contain;border-radius:12px;margin-bottom:${p.logro?12:0}px">`:''}${p.logro?`<b style="font:400 21px/1.25 var(--tit);color:var(--indigo)">${esc(p.logro)}</b>`:''}</div>`:''}${p.nota?`<p class="nota">${esc(p.nota)}</p>`:''}`;
+  const f=faltan(p);$('fi-c').innerHTML=`<div class="gr">${av(p)}<div><h3>${esc(nombre(p))}</h3><p>${esc([parentesco(p),edadT(p)].filter(Boolean).join(', '))}</p>${puede&&f.length?`<p style="color:var(--mut)">En blanco: ${esc(lista(f))}</p>`:''}</div></div><dl>${datos(p).map(([a,b])=>`<div><dt>${a}</dt><dd>${b?esc(b):'<span style="color:var(--mut);font-weight:400">En blanco</span>'}</dd></div>`).join('')}</dl>${p.ramafoto?`<div class="nota"><img ${src(p.ramafoto)} alt="${esc(hogar(p))}" style="display:block;width:100%;border-radius:12px;margin-bottom:12px"><b style="font:400 21px/1.25 var(--tit);color:var(--indigo)">${esc(hogar(p))}</b></div>`:''}${V.get(p.id)?.length?`<p class="nota">Sus valores: <b>${esc(lista(V.get(p.id).map(valor)))}</b></p>`:''}${p.deseo?`<p class="nota" style="font:400 21px/1.3 var(--tit);background:#ffe08a;color:#3a0d14">${esc(p.deseo)}</p>`:''}${p.logro||p.logrofoto?`<div class="nota">${p.logrofoto?`<img ${src(p.logrofoto)} alt="${esc('Logro de '+corto(p))}" style="display:block;width:100%;max-height:70vh;object-fit:contain;border-radius:12px;margin-bottom:${p.logro?12:0}px">`:''}${p.logro?`<b style="font:400 21px/1.25 var(--tit);color:var(--indigo)">${esc(p.logro)}</b>`:''}</div>`:''}${p.nota?`<p class="nota">${esc(p.nota)}</p>`:''}`;
   const i=esc(id),l=p.vin!=='tronco';$('fi-b').innerHTML=`<button class="bt lleno" type="button" data-form="${i}">Editar</button>${p.vin==='hijo'?`<button class="bt" type="button" data-nuevo="hijo:${i}">Agregar a su hijo o hija</button><button class="bt" type="button" data-nuevo="pareja:${i}">Agregar a su pareja</button>`:''}${l?`<button class="bt" type="button" data-borrar="${i}">Eliminar</button>`:''}`;
   if(!$('ficha').open)$('ficha').showModal()}
 $('ficha').onclose=()=>viendo=null;
@@ -633,14 +636,14 @@ const verSolo=()=>{const[v,de]=$('f-vin').value.split(':');$('l-solo').hidden=$(
 function abrir(id,vin){
   if(!okP){toast('Los datos todavía están cargando. Intenta en unos segundos.');return}
   const p=id?P.get(id):null,r=(id&&R.get(id))||{},t=id==='papa'||id==='mama';
-  F={id:id||nuevoId(),nuevo:!p,rev:p?.rev||0,foto:p?.foto||'',lfoto:p?.logrofoto||'',creado:p?.creado||Date.now()};sucio=false;
+  F={id:id||nuevoId(),nuevo:!p,rev:p?.rev||0,foto:p?.foto||'',lfoto:p?.logrofoto||'',rfoto:p?.ramafoto||'',creado:p?.creado||Date.now()};sucio=false;
   $('ficha').close();$('fo').reset();error('');$('wa-m').textContent='';$('wa-d').open=false;
   $('fo-t').textContent=id==='papa'?'Datos de papá':id==='mama'?'Datos de mamá':p?'Datos de '+corto(p):'Nuevo familiar';
   $('l-vin').hidden=t;const x=p?descend(p.id):new Set(),g=gente(x),o=(v,e)=>`<option value="${v}">${esc(e)}</option>`;
   $('f-vin').innerHTML=`<optgroup label="Hijo o hija de">${o('hijo:troncos','Papá y mamá')}${g.map(q=>o('hijo:'+q.id,nombre(q))).join('')}</optgroup><optgroup label="Esposo, esposa o pareja de">${g.map(q=>o('pareja:'+q.id,nombre(q))).join('')}</optgroup>`;
   $('f-vin').value=p&&!t?p.vin+':'+p.de:vin||'hijo:troncos';if(!$('f-vin').value)$('f-vin').value='hijo:troncos';
   if(p)poner({...p,...r});else{if(id==='papa'){$('f-paterno').value='Zeña';$('f-sm').checked=true}if(id==='mama'){$('f-paterno').value='Peche';$('f-sf').checked=true}sugerir()}
-  verSolo();verFoto();verLogro();calc();$('form').showModal();$('form').scrollTop=0;if(!p)$('f-nombres').focus({preventScroll:true});
+  verSolo();verFoto();verLogro();verRama();calc();$('form').showModal();$('form').scrollTop=0;if(!p)$('f-nombres').focus({preventScroll:true});
 }
 function poner(d){for(const c of[...PUB,...RES,...FEC])if(d[c]!=null)$('f-'+c).value=d[c];if(d.sexo)$(d.sexo==='M'?'f-sm':'f-sf').checked=true;if(d.fall!=null)$('f-fall').checked=!!d.fall;$('f-solo').checked=!!d.otrop;$('fallf').hidden=!$('f-fall').checked}
 function leer(){const d={};for(const c of PUB)d[c]=$('f-'+c).value.trim();for(const c of FEC)d[c]=parseInt($('f-'+c).value,10)||null;d.sexo=$('f-sm').checked?'M':$('f-sf').checked?'F':'';d.fall=$('f-fall').checked;d.otrop=!$('l-solo').hidden&&$('f-solo').checked?'familia':'';if(!d.fall)d.fdia=d.fmes=d.fanio=null;const r={};for(const c of RES)r[c]=$('f-'+c).value.trim();return{d,r}}
@@ -650,6 +653,9 @@ function calc(){const{d}=leer(),e=edadT(d);$('f-edad').textContent=e&&e!=='Falle
 $('fo').addEventListener('input',e=>{if(e.target.id!=='wa-t')sucio=true;if(/paterno|materno/.test(e.target.id))F.ap=false;if(e.target.id==='f-vin'){sugerir();verSolo()}if(e.target.name==='sexo'&&!F.url&&!F.foto)verFoto();calc()});
 $('f-foto').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;error('');try{F.blob=await reducir(f);if(F.url)URL.revokeObjectURL(F.url);F.url=URL.createObjectURL(F.blob);sucio=true;verFoto()}catch{error('No pude abrir esa imagen. Prueba con una foto JPG o PNG.')}};
 const verLogro=()=>{const u=F.lurl||F.lfoto,i=$('f-lprev');i.hidden=$('f-lq').hidden=!u;if(F.lurl)i.src=F.lurl;else if(F.lfoto)Promise.resolve(foto(F.lfoto)).then(x=>{if(F&&!F.lurl)i.src=x}).catch(()=>{})};
+const verRama=()=>{const u=F.rurl||F.rfoto,i=$('f-rprev');$('f-rama').hidden=!u&&![...P.values()].some(x=>x.de===F.id&&F.id!=='papa'&&F.id!=='mama');i.hidden=$('f-rq').hidden=!u;if(F.rurl)i.src=F.rurl;else if(F.rfoto)Promise.resolve(foto(F.rfoto)).then(x=>{if(F&&!F.rurl)i.src=x}).catch(()=>{})};
+$('f-rfoto').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;error('');try{F.rblob=await reducir(f);if(F.rurl)URL.revokeObjectURL(F.rurl);F.rurl=URL.createObjectURL(F.rblob);sucio=true;verRama()}catch{error('No pude abrir esa imagen. Prueba con una foto JPG o PNG.')}};
+$('f-rq').onclick=()=>{F.rblob=null;F.rurl='';F.rfoto='';sucio=true;verRama()};
 $('f-lfoto').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;error('');try{F.lblob=await reducir(f);if(F.lurl)URL.revokeObjectURL(F.lurl);F.lurl=URL.createObjectURL(F.lblob);sucio=true;verLogro()}catch{error('No pude abrir esa imagen. Prueba con una foto JPG o PNG.')}};
 $('f-lq').onclick=()=>{F.lblob=null;F.lurl='';F.lfoto='';sucio=true;verLogro()};
 $('f-qf').onclick=()=>{F.blob=null;F.url='';F.foto='';sucio=true;verFoto()};
@@ -663,9 +669,10 @@ $('fo').onsubmit=async e=>{e.preventDefault();if(!F||F.guardando)return;const{d,
   const G=F;G.guardando=true;$('f-ok').disabled=true;$('f-ok').textContent='Guardando…';
   try{
     if(G.blob){G.foto=(await(await api('/fotos',{method:'POST',headers:{'content-type':'image/jpeg'},body:G.blob})).json()).id;G.blob=null}
+    if(G.rblob){G.rfoto=(await(await api('/fotos',{method:'POST',headers:{'content-type':'image/jpeg'},body:G.rblob})).json()).id;G.rblob=null}
     if(G.lblob){G.lfoto=(await(await api('/fotos',{method:'POST',headers:{'content-type':'image/jpeg'},body:G.lblob})).json()).id;G.lblob=null}
     const t=G.id==='papa'||G.id==='mama',[vin,de]=t?['tronco','']:$('f-vin').value.split(':');
-    await poner1(G.id,{...d,...r,vin,de,foto:G.foto,logrofoto:G.lfoto,creado:G.creado},G.rev);
+    await poner1(G.id,{...d,...r,vin,de,foto:G.foto,logrofoto:G.lfoto,ramafoto:G.rfoto,creado:G.creado},G.rev);
     cerrar();toast('Ficha guardada.');await leerTodo().catch(()=>{});if(G.nuevo&&P.has(G.id))ficha(G.id);
   }catch(x){error(x?.code==='cambio'?'Otro familiar guardó cambios en esta ficha mientras la llenabas. Anota lo tuyo, cierra y ábrela otra vez.':x?.code==='lleno'?'Ya no queda espacio para guardar más.':x?.code==='clave'?'Escribe la clave familiar y vuelve a guardar.':'No se pudo guardar. Revisa tu conexión e intenta otra vez; lo que escribiste sigue aquí.')}
   finally{G.guardando=false;$('f-ok').disabled=false;$('f-ok').textContent='Guardar ficha'}};

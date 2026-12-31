@@ -475,12 +475,12 @@ function falta(p){if(p.fall||!p.dia||!p.mes)return null;const h=new Date(),h0=ne
   for(let y=h0.getFullYear();;y++){let d=new Date(y,p.mes-1,p.dia);if(d.getMonth()!==p.mes-1)d=new Date(y,p.mes,0);if(d>=h0)return{n:Math.round((d-h0)/864e5),cumple:p.anio?y-p.anio:null}}}
 const orden=(a,b)=>(a.anio||9999)-(b.anio||9999)||(a.mes||13)-(b.mes||13)||(a.dia||32)-(b.dia||32)||(a.creado||0)-(b.creado||0);
 const hijos=id=>[...P.values()].filter(p=>p.vin==='hijo'&&p.de===id).sort(orden),parejas=id=>[...P.values()].filter(p=>p.vin==='pareja'&&p.de===id).sort(orden);
-function nivel(p,v=new Set()){if(!p||v.has(p.id))return null;v.add(p.id);if(p.vin==='tronco')return 0;if(p.vin==='hijo'&&p.de==='troncos')return 1;const n=nivel(P.get(p.de),v);return n==null?null:p.vin==='hijo'?n+1:n}
+function nivel(p,v=new Set()){if(!p||v.has(p.id))return null;v.add(p.id);if(p.vin==='tronco')return 0;if(p.vin==='hijo'&&p.de==='troncos')return 1;if(p.vin==='hijo'&&p.de==='abuelos')return 2;const n=nivel(P.get(p.de),v);return n==null?null:p.vin==='hijo'?n+1:n}
 function parentesco(p){if(p.id==='papa')return'Papá';if(p.id==='mama')return'Mamá';const n=nivel(p);if(n==null)return'Por ubicar en el árbol';
   if(p.vin==='pareja'){const d=P.get(p.de);return`${sx(p,n===1?'Yerno':'Esposo',n===1?'Nuera':'Esposa')}, pareja de ${corto(d)}`}
   return[,sx(p,'Hijo','Hija'),sx(p,'Nieto','Nieta'),sx(p,'Bisnieto','Bisnieta'),sx(p,'Tataranieto','Tataranieta')][n]||'Descendiente'}
 const previos=id=>hijos(id).filter(h=>h.otrop),comunes=id=>hijos(id).filter(h=>!h.otrop);
-function recorrido(){const o=[],ir=p=>{o.push(p);previos(p.id).forEach(ir);parejas(p.id).forEach(x=>o.push(x));comunes(p.id).forEach(ir)};['papa','mama'].forEach(i=>P.has(i)&&o.push(P.get(i)));hijos('troncos').forEach(ir);const s=new Set(o.map(p=>p.id));for(const p of P.values())if(!s.has(p.id))o.push(p);return o}
+function recorrido(){const o=[],ir=p=>{o.push(p);previos(p.id).forEach(ir);parejas(p.id).forEach(x=>o.push(x));comunes(p.id).forEach(ir)};['papa','mama'].forEach(i=>P.has(i)&&o.push(P.get(i)));hijos('troncos').forEach(ir);hijos('abuelos').forEach(ir);const s=new Set(o.map(p=>p.id));for(const p of P.values())if(!s.has(p.id))o.push(p);return o}
 function faltan(p){const r=R.get(p.id)||{},f=[];if(!p.foto)f.push('foto');if(!p.paterno||!p.materno)f.push('apellidos');if(puede&&!r.dni)f.push('DNI');if(!p.sexo)f.push('sexo');if(!(p.dia&&p.mes&&p.anio))f.push('nacimiento');if(!p.grado)f.push('grado de instrucción');return f}
 const lista=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' y '+a.at(-1);
 
@@ -518,7 +518,7 @@ function pintar(){
   $('troncos').innerHTML=tronco('papa','Papá')+tronco('mama','Mamá');Arbol.pide();
   const h=hijos('troncos'),n=todos.filter(p=>nivel(p)===2&&p.vin==='hijo').length;
   $('resumen').textContent=todos.length?[todos.length===1?'1 persona registrada':`${todos.length} personas registradas`,h.length&&(h.length===1?'1 hijo':`${h.length} hijos`),n&&(n===1?'1 nieto':`${n} nietos`)].filter(Boolean).join(', '):'';
-  let t=h.map(p=>`<article class="rama">${p.ramafoto?`<figure class="ramaf"><img ${src(p.ramafoto)} alt="${esc(hogar(p))}"><figcaption>${esc(hogar(p))}</figcaption></figure>`:''}${nudo(p,v)}</article>`).join('');
+  let t=[...h,...hijos('abuelos')].map(p=>`<article class="rama">${p.ramafoto?`<figure class="ramaf"><img ${src(p.ramafoto)} alt="${esc(hogar(p))}"><figcaption>${esc(hogar(p))}</figcaption></figure>`:''}${nudo(p,v)}</article>`).join('');
   t+=`<button class="mas" type="button" data-e data-k="mas" data-nuevo="hijo:troncos">Agregar hijo o hija</button>`;
   const sueltos=todos.filter(p=>!v.has(p.id));if(sueltos.length)t+=`<article class="rama"><h3>Por ubicar en el árbol</h3>${sueltos.map(pers).join('')}</article>`;
   if(!puede&&!h.length)t=`<p>Todavía no hay hijos registrados.</p>`;
@@ -640,7 +640,7 @@ function abrir(id,vin){
   $('ficha').close();$('fo').reset();error('');$('wa-m').textContent='';$('wa-d').open=false;
   $('fo-t').textContent=id==='papa'?'Datos de papá':id==='mama'?'Datos de mamá':p?'Datos de '+corto(p):'Nuevo familiar';
   $('l-vin').hidden=t;const x=p?descend(p.id):new Set(),g=gente(x),o=(v,e)=>`<option value="${v}">${esc(e)}</option>`;
-  $('f-vin').innerHTML=`<optgroup label="Hijo o hija de">${o('hijo:troncos','Papá y mamá')}${g.map(q=>o('hijo:'+q.id,nombre(q))).join('')}</optgroup><optgroup label="Esposo, esposa o pareja de">${g.map(q=>o('pareja:'+q.id,nombre(q))).join('')}</optgroup>`;
+  $('f-vin').innerHTML=`<optgroup label="Hijo o hija de">${o('hijo:troncos','Papá y mamá')}${g.map(q=>o('hijo:'+q.id,nombre(q))).join('')}</optgroup><optgroup label="Nieto o nieta de">${o('hijo:abuelos','Papá y mamá, los abuelos')}</optgroup><optgroup label="Esposo, esposa o pareja de">${g.map(q=>o('pareja:'+q.id,nombre(q))).join('')}</optgroup>`;
   $('f-vin').value=p&&!t?p.vin+':'+p.de:vin||'hijo:troncos';if(!$('f-vin').value)$('f-vin').value='hijo:troncos';
   if(p)poner({...p,...r});else{if(id==='papa'){$('f-paterno').value='Zeña';$('f-sm').checked=true}if(id==='mama'){$('f-paterno').value='Peche';$('f-sf').checked=true}sugerir()}
   verSolo();verFoto();verLogro();verRama();calc();$('form').showModal();$('form').scrollTop=0;if(!p)$('f-nombres').focus({preventScroll:true});

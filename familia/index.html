@@ -238,11 +238,15 @@ window.vuelo=(n=30)=>{if(calma)return;const b=G('abr').getBoundingClientRect(),o
   <div class="in"><div><h2>Siete hermanos, un solo árbol</h2><p id="sn"></p></div><div class="lug" id="lug"></div></div>
 </section>
 <style>
-.sob{position:relative;overflow:hidden;color:#fff;background:linear-gradient(var(--tierra),#0a1038 14%,#161a5e 52%,#0d1140 84%,var(--tierra));padding:clamp(70px,10vw,150px) max(5vw,16px) clamp(70px,9vw,130px)}.sob .in{position:relative}
+.sob{position:relative;overflow:hidden;overflow:clip;color:#fff;background:linear-gradient(var(--tierra),#0a1038 14%,#161a5e 52%,#0d1140 84%,var(--tierra));padding:clamp(70px,10vw,150px) max(5vw,16px) clamp(70px,9vw,130px)}.sob .in{position:relative}
 .sob :focus-visible{outline-color:var(--oro)}.sob h2{color:var(--luz);font-size:clamp(42px,9vw,128px);line-height:.95}
 .est{position:absolute;left:0;top:0;width:2px;height:2px;border-radius:50%;pointer-events:none}.est+.est{animation:titila 5s ease-in-out infinite alternate}@keyframes titila{from{opacity:.25}}
-.carta{margin:clamp(46px,8vw,120px) 0 0;display:grid;gap:clamp(34px,5.4vw,78px)}.carta p{font:400 clamp(27px,4.5vw,60px)/1.18 var(--tit);max-width:21em;text-wrap:pretty}.carta p:nth-child(6){font-size:clamp(40px,7.6vw,108px);line-height:1;color:var(--oro);max-width:none}.carta span{opacity:.17;transition:opacity .35s}.carta .on{opacity:1}
-.carta .firma{font:400 clamp(21px,2.4vw,32px)/1.3 var(--tit);color:var(--luz);max-width:none}
+.carta{margin:clamp(46px,8vw,120px) 0 0;display:grid;gap:clamp(60px,8.6vw,130px)}.carta p{margin:0;text-wrap:pretty}
+.carta .ab{font:400 clamp(26px,3.7vw,50px)/1.22 var(--tit);max-width:24em;text-wrap:balance}.carta .g{font:400 clamp(34px,4.5vw,62px)/1.06 var(--tit);color:var(--oro);text-wrap:balance}
+.paso{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1fr);gap:22px clamp(30px,6vw,90px);align-items:start}.paso>div{display:grid;gap:1.1em;font-size:clamp(19px,1.72vw,24px);line-height:1.55;padding-top:.35em}.paso .g{position:sticky;top:90px}
+.carta .fin2{font:400 clamp(42px,8.2vw,118px)/1 var(--tit);color:var(--oro)}.carta span{opacity:.2;transition:opacity .35s}.carta .on{opacity:1}
+.carta .firma{font:400 clamp(21px,2.4vw,32px)/1.4 var(--tit);color:var(--luz);margin-top:calc(clamp(60px,8.6vw,130px)*-.55)}
+@media(max-width:760px){.paso{grid-template-columns:minmax(0,1fr)}.paso .g{position:static}}
 .sob h3{font-size:clamp(32px,5vw,64px);color:var(--luz);margin:clamp(80px,12vw,180px) 0 clamp(26px,3.6vw,48px)}
 .hon{--g:clamp(12px,2.2vw,28px);display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(26px,3.4vw,44px) var(--g)}
 .hon figure{margin:0;flex:0 0 calc((100% - 2*var(--g))/3 - .1px)}.hon .ancho{flex-basis:calc((100% - 2*var(--g))/3*2 + var(--g) - .1px)}
@@ -257,13 +261,23 @@ window.vuelo=(n=30)=>{if(calma)return;const b=G('abr').getBoundingClientRect(),o
 <section class="sob" id="sobrinos"><i class="est" id="e1"></i><i class="est" id="e2"></i><div class="in">
   <h2>A nuestros sobrinos</h2>
   <div class="carta" id="carta">
-    <p>Nosotros también fuimos niños: siete hermanos bajo un mismo techo.</p>
-    <p>Hoy los vemos crecer a ustedes, y entendemos para qué da sombra un árbol.</p>
-    <p>Detrás de cada diploma está su esfuerzo, y también el de alguien que madrugó por ustedes.</p>
-    <p>Y a quien este año no trajo diploma le decimos lo mismo: estamos orgullosos de ti, por ser quien eres.</p>
-    <p>Vayan tan lejos como sueñen. Si un día el camino pesa, vuelvan: aquí siempre habrá una mesa puesta y un abrazo esperándolos.</p>
-    <p>Sus raíces van con ustedes.</p>
-    <p class="firma">Con todo nuestro amor, sus papás y sus tíos.</p>
+    <p class="ab">Todo empezó con sus ~abuelos. De ellos nacimos siete hermanos, y de nosotros vienen ustedes. Por eso queremos hablarles con el corazón, y también con la verdad.</p>
+    <div class="paso"><p class="g">Quieran primero lo nuestro</p><div>
+      <p>Conozcan su casa antes de admirar la de otros. Visiten a sus abuelos, llamen a sus primos, pregunten de dónde venimos. Quien quiere a su familia sabe quién es, y con eso puede pararse en cualquier lugar del mundo.</p>
+      <p>Habrá discusiones, como en toda familia. Que ninguna dure más que el cariño: perdónense pronto y vuelvan a sentarse a la misma mesa.</p></div></div>
+    <div class="paso"><p class="g">Prepárense de verdad</p><div>
+      <p>La vida no regala nada. Un título abre la puerta, y adentro se queda el que sabe hacer bien su trabajo. Sean profesionales con gran capacidad académica: estudien para entender, lean más de lo que les piden y ganen experiencia desde jóvenes, aunque al comienzo paguen poco.</p>
+      <p>Habrá días de cansancio, de poca plata y de ganas de dejarlo todo. En esos días, llámennos. Y al día siguiente, sigan.</p></div></div>
+    <div class="paso"><p class="g">A un hijo se le espera preparado</p><div>
+      <p>Un hijo es una bendición, y es una responsabilidad para toda la vida. La esperanza no está en traer hijos al mundo: está en tener los recursos para darles calidad de vida. Salud, buena educación, un hogar tranquilo y tiempo para verlos crecer. El amor hace falta siempre, pero no paga el colegio ni las medicinas.</p>
+      <p>Por eso les pedimos que primero estudien, trabajen y se afirmen. Después, formen su hogar.</p>
+      <p>Y a quienes ya son papás o mamás jóvenes: sus hijos son nuestra alegría, y la mejor razón para seguir estudiando. No están solos.</p></div></div>
+    <div class="paso"><p class="g">Cuando lleguen, den la mano</p><div>
+      <p>El día que les vaya bien, miren hacia atrás. Habrá un primo o un sobrino empezando donde ustedes empezaron. Cómprenle un libro, oriéntenlo, recomiéndenlo, ábranle una puerta.</p>
+      <p>Y cuando él llegue, que haga lo mismo por el siguiente. Así sale adelante una familia entera.</p></div></div>
+    <p class="ab">Este año algunos trajeron diploma, y detrás de cada uno hay alguien que madrugó por ustedes. A quien no lo trajo le decimos lo mismo: estamos orgullosos de ti. No te rindas.</p>
+    <p class="fin2">Lleguen lejos, y vuelvan siempre.</p>
+    <p class="firma">Aquí habrá una mesa puesta y un abrazo esperándolos.<br>Con todo nuestro amor, sus papás y sus tíos.</p>
   </div>
   <div id="honor" hidden><h3>Este año nos llenaron de orgullo</h3><div class="hon" id="hon"></div><div class="reg" id="reg" hidden><h3>Y llegaron los regalos</h3><div class="prem" id="prem"></div></div></div>
   <h3>El árbol sigue creciendo en ustedes</h3>
@@ -275,7 +289,7 @@ window.vuelo=(n=30)=>{if(calma)return;const b=G('abr').getBoundingClientRect(),o
 {const G=i=>document.getElementById(i),s=G('sobrinos'),pone=()=>{const w=s.offsetWidth,h=s.offsetHeight;let k=5;const z=()=>(k=(k*16807)%2147483647)/2147483647;for(const[i,n]of[['e1',150],['e2',70]])G(i).style.boxShadow=Array.from({length:Math.round(n*Math.min(2,h/2600))},()=>`${z()*w|0}px ${z()*h|0}px ${z()<.2?2:0}px ${z()<.16?1:0}px ${['#fff','#ffe2a0','#c9ccff'][z()*3|0]}`).join()};
 let aw=0,ah=0;new ResizeObserver(()=>{if(Math.abs(s.offsetWidth-aw)>4||Math.abs(s.offsetHeight-ah)>60){aw=s.offsetWidth;ah=s.offsetHeight;pone()}}).observe(s);
 /* la carta se enciende palabra por palabra mientras se lee */
-const L=[...G('carta').children].map(p=>{const t=p.textContent.split(' ');p.innerHTML=t.map(w=>`<span>${w}</span>`).join(' ');return{p,w:[...p.children]}});let r=0;
+const L=[...G('carta').querySelectorAll('p')].map(p=>{p.innerHTML=p.innerHTML.split('<br>').map(r=>r.trim().split(/\s+/).map(w=>w[0]==='~'?`<span id="car-n">${w.slice(1)}</span>`:`<span>${w}</span>`).join(' ')).join('<br>');return{p,w:[...p.querySelectorAll('span')]}});let r=0;
 const luz=()=>{r=0;const h=innerHeight;for(const{p,w}of L){const b=p.getBoundingClientRect();if(b.top>h||b.bottom<-h)continue;const n=Math.ceil(Math.max(0,Math.min(1,(h*.9-b.top)/(h*.3+b.height)))*w.length);w.forEach((e,i)=>{if(i<n)e.classList.add('on')})}};
 const pide=()=>{r||=requestAnimationFrame(luz)};addEventListener('scroll',pide,{passive:true});addEventListener('resize',pide);pide()}
 </script>
@@ -494,7 +508,7 @@ function pers(p){const f=faltan(p);return`<button class="pers" type="button" dat
 /* corazón familiar: cada persona tiene su lugar en la copa y un hilo de luz que la une a sus padres */
 let firma='';
 function corazon(h,todos){const n=todos.length,uno=i=>(P.get(i)?.nombres||'');
-  $('somos').textContent=n>1?`Somos ${n}. Un solo corazón.`:'Un solo corazón.';$('ded').textContent=`${uno('papa')||'Papá'} y ${uno('mama')||'mamá'}, de ustedes venimos todos.`;
+  $('somos').textContent=n>1?`Somos ${n}. Un solo corazón.`:'Un solo corazón.';$('ded').textContent=`${uno('papa')||'Papá'} y ${uno('mama')||'mamá'}, de ustedes venimos todos.`;if($('car-n')&&uno('papa')&&uno('mama'))$('car-n').textContent=`abuelos, ${uno('papa')} y ${uno('mama')}.`;
   const L=h.map(p=>({id:p.id,p,niv:1}));for(let i=h.length;i<7;i++)L.push({id:'v'+i,niv:1,vac:1});
   todos.filter(p=>p.vin!=='tronco'&&p.de!=='troncos'&&nivel(p)!=null).sort((a,b)=>nivel(a)-nivel(b)).forEach(p=>L.push({id:p.id,p,niv:2,de:p.de}));
   const f=JSON.stringify(L.map(x=>[x.id,x.p?.foto,x.p&&corto(x.p),x.de]));if(f===firma)return;if(firma)$('hero').classList.add('quieto');firma=f;

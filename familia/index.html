@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <title>Familia Zeña Peche, rumbo al 2027</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' 'unsafe-inline';style-src 'unsafe-inline' https://fonts.googleapis.com;font-src https://fonts.gstatic.com;img-src 'self' blob: data:;connect-src https://familia-api.familia-zena-peche.workers.dev;base-uri 'none';form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' 'unsafe-inline';style-src 'unsafe-inline' https://fonts.googleapis.com;font-src https://fonts.gstatic.com;img-src 'self' blob: data:;media-src blob:;connect-src https://familia-api.familia-zena-peche.workers.dev;base-uri 'none';form-action 'none'">
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#070b26">
 <meta name="description" content="Dos raíces, siete hermanos, un solo corazón, rumbo al 2027.">
 <meta property="og:title" content="Familia Zeña Peche"><meta property="og:description" content="Dos raíces, siete hermanos, un solo corazón, rumbo al 2027."><meta property="og:type" content="website"><meta property="og:image" content="https://energeticos2023.github.io/energeticos/familia/portada3.jpg">
@@ -100,7 +100,7 @@ button,.bt{font:600 16px/1.2 Figtree,"Segoe UI",sans-serif;cursor:pointer}
   <button id="salta" type="button">Saltar</button><div class="txt"><p>Dos raíces.</p><p>Siete hermanos.</p><p id="i3">Un solo corazón, rumbo al 2027.</p><button class="bt lleno" type="button" id="abre">Abrir nuestro árbol</button></div></div>
 <header class="hero" id="hero">
   <canvas id="gl" aria-hidden="true"></canvas>
-  <nav class="nav" aria-label="Secciones"><a href="#siete">Los siete</a><a href="#sobrinos">Sobrinos</a><a href="#valores-section">Valores</a><a href="#deseos-section">Deseos</a><a href="#ramas-section">Las ramas</a><a href="#cumples-section">Cumpleaños</a><a href="#datos-section">Directorio</a></nav>
+  <nav class="nav" aria-label="Secciones"><a href="#video">Video</a><a href="#siete">Los siete</a><a href="#sobrinos">Sobrinos</a><a href="#valores-section">Valores</a><a href="#deseos-section">Deseos</a><a href="#ramas-section">Las ramas</a><a href="#cumples-section">Cumpleaños</a><a href="#datos-section">Directorio</a></nav>
   <h1><span class="f">Familia</span> <span class="z">Zeña</span> <span class="p">Peche</span></h1>
   <div id="zona"><div id="pz"></div><div id="troncos"></div>
     <div class="voz"><p class="somos" id="somos">Un solo corazón.</p><p class="ded" id="ded">Papá y mamá, de ustedes venimos todos.</p><p class="toca">Toca cada foto para ver quién es.</p>
@@ -233,6 +233,17 @@ window.crecer=()=>{Arbol.crecer();const h=new Date(),k=h.toDateString();if(h>=ME
 window.vuelo=(n=30)=>{if(calma)return;const b=G('abr').getBoundingClientRect(),ok=b.bottom>0&&b.top<innerHeight,x=ok?b.left+b.width/2:innerWidth/2,y=ok?b.top:innerHeight*.8,f=document.createDocumentFragment();for(let i=0;i<n;i++){const s=document.createElement('span');s.className='vuela';s.style.cssText=`left:${x}px;top:${y}px;--x:${(Math.random()-.5)*innerWidth*.95}px;--y:${-(.2+Math.random()*.75)*innerHeight}px;--r:${(Math.random()-.5)*140}deg;--e:${.8+Math.random()*1.8};animation-delay:${Math.random()*.35}s`;s.innerHTML=`<svg viewBox="0 0 32 32"><path fill="${['#ff5f93','#ffc857','#d4145a','#ffc3d3'][i%4]}" d="M16 28C6 21 3 16 4 11 5 6 12 5 16 11 20 5 27 6 28 11 29 16 26 21 16 28Z"/></svg>`;f.append(s);setTimeout(()=>s.remove(),2400)}document.body.append(f)};
 }
 </script>
+<style>
+.cine{background:radial-gradient(ellipse 60% 52% at 72% 50%,rgb(212 20 90/.34),rgb(90 30 120/.24) 55%,transparent 80%),var(--tierra);color:#fff;padding:clamp(56px,7vw,110px) max(5vw,16px)}.cine :focus-visible{outline-color:var(--oro)}
+.cine .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(30px,6vw,110px);align-items:center;max-width:1180px;margin-inline:auto}
+.cine h2{color:var(--luz);font-size:clamp(40px,6.4vw,92px);line-height:1}.cine .tx p{margin-top:20px;font-size:clamp(18px,1.6vw,22px);line-height:1.5;max-width:30em}.cine .tx .fila{margin-top:30px;gap:12px}
+.cine .bt{min-height:54px;border-radius:27px;padding:10px 28px;font-size:18px;background:none;color:#fff;border-color:#ffffff88}.cine .bt.sol{background:var(--buga);border-color:var(--buga)}.cine .bt:hover{border-color:#fff}.cine .bt.sol:hover{background:#ee2a70;border-color:#ee2a70}
+.pant{position:relative;width:min(405px,calc(min(86vh,760px)*.5625));aspect-ratio:9/16;border-radius:30px;overflow:hidden;background:#0d0a2c;box-shadow:0 0 0 3px var(--oro),0 24px 110px rgb(255 190 90/.34)}.pant img,.pant video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pant .toca{position:absolute;inset:0;width:100%;border:0;padding:0;background:rgb(8 4 26/.18);color:#fff;display:grid;place-items:center;font:600 18px Figtree,"Segoe UI",sans-serif}.pant .toca i{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;background:var(--oro);box-shadow:0 0 0 10px rgb(255 210 87/.28),0 10px 40px rgb(0 0 0/.5)}.pant .toca svg{width:42px;height:42px;margin-left:8px;fill:#3a0d14}.pant .toca b{font:400 30px/1 var(--tit);color:#3a0d14}.pant .toca b small{font:600 16px Figtree,sans-serif}
+@media(max-width:800px){.cine .in{grid-template-columns:minmax(0,1fr)}.pant{justify-self:center;width:min(100%,380px)}.cine .tx .fila .bt{flex:1 1 100%}}
+</style>
+<section class="cine" id="video" hidden><div class="in"><div class="tx"><h2>Nuestro video, rumbo al 2027</h2><p>Dos minutos con todos nosotros: papá y mamá, los siete hermanos, las parejas y los sobrinos. Al final, un agradecimiento. Súbele el volumen.</p><div class="fila"><button class="bt sol" type="button" id="ci-ver">Ver el video</button><button class="bt" type="button" id="ci-baja">Guardar en mi equipo</button></div><p id="ci-e" role="status" style="font-size:17px"></p></div>
+<div class="pant"><img id="ci-po" alt="Los 38 rostros de la familia formando un corazón"><video id="ci-v" controls playsinline preload="metadata" hidden></video><button class="toca" type="button" id="ci-toca" aria-label="Ver el video"><i id="ci-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.2v17.6L20 12z"/></svg></i></button></div></div></section>
 <section class="siete" id="siete">
   <figure id="hfig"><img id="hnos" alt="Los siete hermanos Zeña Peche abrazados bajo los árboles"></figure>
   <div class="in"><div><h2>Siete hermanos, un solo árbol</h2><p id="sn"></p></div><div class="lug" id="lug"></div></div>
@@ -552,7 +563,7 @@ function pintar(){
   $('lug').innerHTML=h7.map(p=>`<button type="button" data-k="l${esc(p.id)}" data-ver="${esc(p.id)}">${av(p)}${esc(corto(p))}</button>`).join('')+Array.from({length:7-h7.length},(_,i)=>`<button type="button" data-k="v${i}" data-nuevo="hijo:troncos" aria-label="Agregar mi ficha de hermano o hermana"><span class="av vac">+</span>Tu lugar</button>`).join('');
   if(!$('compl').src)foto('completa').then(u=>$('compl').src=u).catch(()=>$('cfig').hidden=true);if(!$('hnos').src)foto('familia').then(u=>$('hnos').src=u).catch(()=>$('hfig').hidden=true);
   $('des').innerHTML=todos.filter(p=>p.deseo).map(p=>`<div class="farol"><q>${esc(p.deseo)}</q><span class="qn">${av(p)}${esc(corto(p))}</span></div>`).join('')+'<button class="tuyo farol" type="button" data-e data-k="des" data-nuevo="hijo:troncos">Agregar mi ficha y mi deseo</button>';
-  sobrinos(todos);valores(todos);cumple(todos);tabla();if(viendo){P.has(viendo)?ficha(viendo):$('ficha').close()}
+  cineInicia();sobrinos(todos);valores(todos);cumple(todos);tabla();if(viendo){P.has(viendo)?ficha(viendo):$('ficha').close()}
   if(k)document.querySelector(`[data-k="${CSS.escape(k)}"]`)?.focus({preventScroll:true});
 }
 /* ---- los valores: un corte de tronco donde cada anillo es un valor y crece con cada elección ---- */
@@ -624,6 +635,15 @@ $('v-of').onsubmit=e=>{e.preventDefault();const t=$('v-ot').value.trim(),er=x=>$
 $('v-q').onclick=e=>{if(e.target.id==='v-ot2'){$('votar').close();quien('¿Por quién eliges?',urna)}};
 $('v-ir').onclick=()=>{if(!okP)return;const y=yoSoy();y?urna(y):quien('¿Quién elige?',id=>{try{localStorage.setItem('familia-yo',id)}catch{}urna(id)})};
 $('v-g').onclick=async()=>{const b=$('v-g'),id=por;b.disabled=true;$('v-e').textContent='';try{await api('/valores/'+id,{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify({v:mis})});vista=mis[0];$('votar').close();const t=$('tajo');t.scrollIntoView({block:'center'});await new Promise(s=>setTimeout(s,500));await leyendo;await leerTodo();verValor(mis[0]);toast(`Listo, ${corto(P.get(id))}. Tus valores ya son parte del tronco.`)}catch(x){if(x?.code!=='clave')$('v-e').textContent='No se pudo guardar. Revisa tu conexión e intenta otra vez.'}b.disabled=false};
+/* ---- el video de la familia: se descarga por partes con la clave y se ve sin salir de la página ---- */
+let cineU='',cineP=null,cineL=false;
+function cineInicia(){if(cineL)return;cineL=true;foto('video').then(u=>{$('ci-po').src=u;$('video').hidden=false}).catch(()=>{cineL=false})}
+function cineTrae(){return cineP||=(async()=>{const x=await(await api('/video/indice')).json(),T=Array(x.n),di=p=>$('ci-i').innerHTML=`<b>${p}<small>%</small></b>`;let k=0,i=0;di(0);const uno=async()=>{while(i<x.n){const j=i++;for(let z=0;;z++)try{T[j]=await(await api(`/video/v${String(j+1).padStart(2,'0')}?v=${x.act}`)).arrayBuffer();break}catch(e){if(z>2||e?.code==='clave')throw e;await new Promise(s=>setTimeout(s,900))}di(Math.round(++k/x.n*100))}};await Promise.all([uno(),uno(),uno()]);
+  cineU=URL.createObjectURL(new Blob(T,{type:'video/mp4'}));return cineU})().catch(e=>{cineP=null;$('ci-i').innerHTML=PLAY;throw e})}
+const PLAY=$('ci-i').innerHTML,cineFalla=e=>{if(e?.code!=='clave')$('ci-e').textContent='No se pudo cargar el video. Revisa tu conexión e intenta otra vez.'};
+async function cineVer(){const v=$('ci-v');$('ci-e').textContent='';if(v.hidden){$('ci-toca').scrollIntoView({block:'center'});try{const u=await cineTrae();if(v.hidden){v.src=u;v.hidden=false;$('ci-toca').hidden=true}}catch(e){return cineFalla(e)}}try{await v.play()}catch{$('ci-e').textContent='Ya está listo: toca el botón de reproducir en el video.'}}
+$('ci-ver').onclick=$('ci-toca').onclick=cineVer;
+$('ci-baja').onclick=async()=>{const b=$('ci-baja');b.disabled=true;$('ci-e').textContent='Preparando el video para guardarlo…';try{const u=await cineTrae(),a=document.createElement('a');a.href=u;a.download='Familia-Zena-Peche-2027.mp4';document.body.append(a);a.click();a.remove();if($('ci-v').hidden)$('ci-i').innerHTML=PLAY;$('ci-e').textContent='Listo. Búscalo en tus descargas.'}catch(e){cineFalla(e)}b.disabled=false};
 /* carta a los sobrinos: logros con foto y el nombre de cada uno */
 let firmaS='';function sobrinos(todos){const S=todos.filter(p=>p.vin==='hijo'&&p.de!=='troncos'&&nivel(p)!==1),C=S.filter(p=>p.logro||p.logrofoto).sort(orden),f=JSON.stringify([S.map(p=>[p.id,corto(p)]),C.map(p=>[p.id,p.logro,p.logrofoto,p.premio,p.premiofoto])]);if(f===firmaS)return;firmaS=f;
   $('honor').hidden=!C.length;$('hon').innerHTML=C.map(p=>`<figure><button type="button" data-k="h${esc(p.id)}" data-ver="${esc(p.id)}">${p.logrofoto||p.foto?`<img ${src(p.logrofoto||p.foto)} alt="${esc('Foto del logro de '+corto(p))}">`:''}<b>${esc([(p.nombres||'').split(' ').slice(0,2).join(' '),p.paterno].filter(Boolean).join(' '))}</b><span>${esc(p.logro)}</span></button></figure>`).join('');
